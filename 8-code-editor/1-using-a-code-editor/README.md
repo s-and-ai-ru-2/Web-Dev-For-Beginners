@@ -629,3 +629,25 @@ You've got a solid foundation now, but there's so much more cool stuff to discov
 These skills reflect current industry practices – many professional developers use cloud-based development environments for their flexibility and accessibility. You've learned a workflow that scales from individual projects to large team collaborations.
 
 Apply these techniques to your next development project! 🚀
+
+---
+
+## Applied Lab: Client-Configuration Validation & Redaction (R59-T028)
+
+Explore [Applied Lab R59-T028: Client-Configuration Validation & Evaluation Experiment](applied-labs/r59-t028/README.md) for a local simulation showing how workspace launch configurations enforce explicit argument arrays and redact environment values before sharing diagnostics in Source Control.
+
+- **Prerequisites:** Python 3 standard library and a local checkout (pure static simulation—no subprocess is launched and no cloud/hardware or model-accuracy claims are made).
+- **Sample Fixture:**
+  ```json
+  {
+    "command": "npx",
+    "args": ["http-server", "./dist", "--port", "8080"],
+    "env": { "API_TOKEN": "super-secret-dev-token", "NODE_ENV": "development" }
+  }
+  ```
+- **Expected Summary Output:** `valid: true`, `process_launched: false`, `arg_count: 4`, and `env: {"API_TOKEN": "[REDACTED]", "NODE_ENV": "[REDACTED]"}` (missing `command` or a single string `args` fails validation).
+- **Run Check & Example:**
+  ```bash
+  python3 -m unittest discover -s 8-code-editor/1-using-a-code-editor/applied-labs/r59-t028 -p "test_*.py"
+  python3 8-code-editor/1-using-a-code-editor/applied-labs/r59-t028/example.py
+  ```

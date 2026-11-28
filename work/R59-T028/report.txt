@@ -1,0 +1,6 @@
+R59-T028 Verification Report — Client-Configuration Validation & Evaluation Experiment
+Student: Rounak Chhablani (2601010293)
+Python Version: 3.14.6 (macOS-27.2.1-arm64-arm-64bit-Mach-O)
+Automated Check: python3 -m unittest discover -s 8-code-editor/1-using-a-code-editor/applied-labs/r59-t028 -p "test_*.py"
+Result: 7 unit tests ran and passed (Exit 0); deliberate wrong assertion verified to exit non-zero.
+Controlled Experiment Tiers (summary_bytes): small=208B, medium=401B, large=939B; redaction_rate=1.0 across all tiers; process_launched=False.
