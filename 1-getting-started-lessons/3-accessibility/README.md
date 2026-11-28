@@ -1497,3 +1497,21 @@ journey
 ```
 
 > 🌍 **You're now an accessibility champion!** You understand that great web experiences work for everyone, regardless of how they access the web. Every accessible feature you build makes the internet more inclusive. The web needs developers like you who see accessibility not as a constraint, but as an opportunity to create better experiences for all users. Welcome to the movement! 🎉
+
+---
+
+## Applied Lab: Dependency-Plan Validation & Scenario Assessment (R59-T030)
+
+Explore [Applied Lab R59-T030: Dependency-Plan Validation & Scenario Assessment](applied-labs/r59-t030/README.md) for a local simulation modeling accessibility audit prerequisites as a validated dependency graph before checks execute.
+
+- **Prerequisites:** Python 3 standard library and a local checkout (pure in-memory DAG simulation—does not run live browser audits, assistive hardware, cloud services, or trained models).
+- **Sample Fixtures & Expected Outputs:**
+  - `{"A": [], "B": ["A"], "C": ["B"]}` -> `valid: true`, `order: ["A", "B", "C"]`
+  - `{"A": ["B"], "B": ["A"]}` -> `valid: false`, `error_code: "CYCLE_DETECTED"`
+  - `{"A": [], "B": ["MISSING_TASK_X"]}` -> `valid: false`, `error_code: "UNKNOWN_DEPENDENCY"` (reports `B` and `MISSING_TASK_X`)
+- **Run Check & Example:**
+  ```bash
+  python3 -m unittest discover -s 1-getting-started-lessons/3-accessibility/applied-labs/r59-t030 -p "test_*.py"
+  python3 1-getting-started-lessons/3-accessibility/applied-labs/r59-t030/example.py
+  ```
+

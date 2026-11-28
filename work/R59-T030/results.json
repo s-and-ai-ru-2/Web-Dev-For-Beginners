@@ -1,0 +1,244 @@
+{
+  "taskId": "R59-T030",
+  "student": "Rounak Chhablani (2601010293)",
+  "issue": "https://github.com/s-and-ai-ru-2/Web-Dev-For-Beginners/issues/25",
+  "toolVersions": {
+    "python": "3.14.6",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O"
+  },
+  "coreScenarios": [
+    {
+      "name": "linear_dependency_chain_A_B_C",
+      "input": {
+        "A": [],
+        "B": [
+          "A"
+        ],
+        "C": [
+          "B"
+        ]
+      },
+      "expected": {
+        "valid": true,
+        "order": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "actual": {
+        "valid": true,
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "error_code": null,
+        "errors": [],
+        "unknown_dependencies": [],
+        "cycle_nodes": [],
+        "executed": false
+      },
+      "pass": true
+    },
+    {
+      "name": "cycle_A_B_A_rejected",
+      "input": {
+        "A": [
+          "B"
+        ],
+        "B": [
+          "A"
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "error_code": "CYCLE_DETECTED"
+      },
+      "actual": {
+        "valid": false,
+        "order": [],
+        "error_code": "CYCLE_DETECTED",
+        "errors": [
+          "CYCLE_DETECTED: circular dependency prevents ordering across tasks ['A', 'B']"
+        ],
+        "unknown_dependencies": [],
+        "cycle_nodes": [
+          "A",
+          "B"
+        ],
+        "executed": false
+      },
+      "pass": true
+    },
+    {
+      "name": "unknown_dependency_reported_by_task_id",
+      "input": {
+        "A": [],
+        "B": [
+          "MISSING_TASK_X"
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "error_code": "UNKNOWN_DEPENDENCY",
+        "unknown_dependencies": [
+          {
+            "task_id": "B",
+            "unknown_dependency_id": "MISSING_TASK_X"
+          }
+        ]
+      },
+      "actual": {
+        "valid": false,
+        "order": [],
+        "error_code": "UNKNOWN_DEPENDENCY",
+        "errors": [
+          "UNKNOWN_DEPENDENCY: task 'B' depends on unknown task ID 'MISSING_TASK_X'"
+        ],
+        "unknown_dependencies": [
+          {
+            "task_id": "B",
+            "unknown_dependency_id": "MISSING_TASK_X"
+          }
+        ],
+        "cycle_nodes": [],
+        "executed": false
+      },
+      "pass": true
+    },
+    {
+      "name": "deliberate_wrong_order_nonzero_exit",
+      "expectedExitNonZero": true,
+      "actualExitCode": 1,
+      "pass": true
+    }
+  ],
+  "scenarioAssessments": [
+    {
+      "id": "Q1_PREDICT_OUTPUT",
+      "category": "predict_output",
+      "question": "Given an accessibility workflow plan where SEMANTIC_HTML has no dependencies, both HEADING_OUTLINE and LANDMARK_AUDIT depend on SEMANTIC_HTML, and VOICEOVER_PASS depends on both HEADING_OUTLINE and LANDMARK_AUDIT, what exact execution order does deterministic lexicographical Kahn's ordering produce?",
+      "fixture": {
+        "SEMANTIC_HTML": [],
+        "LANDMARK_AUDIT": [
+          "SEMANTIC_HTML"
+        ],
+        "HEADING_OUTLINE": [
+          "SEMANTIC_HTML"
+        ],
+        "VOICEOVER_PASS": [
+          "HEADING_OUTLINE",
+          "LANDMARK_AUDIT"
+        ]
+      },
+      "factual_answer": [
+        "SEMANTIC_HTML",
+        "HEADING_OUTLINE",
+        "LANDMARK_AUDIT",
+        "VOICEOVER_PASS"
+      ],
+      "rationale": "SEMANTIC_HTML starts with in-degree 0 and runs first. Removing its outgoing edges unlocks HEADING_OUTLINE and LANDMARK_AUDIT simultaneously; min-heap lexicographical tie-breaking selects HEADING_OUTLINE before LANDMARK_AUDIT, and VOICEOVER_PASS runs last once both prerequisites finish.",
+      "actual_result": {
+        "valid": true,
+        "order": [
+          "SEMANTIC_HTML",
+          "HEADING_OUTLINE",
+          "LANDMARK_AUDIT",
+          "VOICEOVER_PASS"
+        ],
+        "error_code": null,
+        "errors": [],
+        "unknown_dependencies": [],
+        "cycle_nodes": [],
+        "executed": false
+      },
+      "check_passed": true
+    },
+    {
+      "id": "Q2_DIAGNOSE_FAILURE",
+      "category": "diagnose_failure",
+      "question": "Why does the plan {SEMANTIC_HTML: [], SKIP_LINK_FOCUS: ['SEMANTIC_HTML', 'KEYBOARD_TRAP_GUARD'], CONTRAST_CHECK: ['SEMANTIC_HTML']} fail pre-execution validation, and which exact task ID is reported?",
+      "fixture": {
+        "SEMANTIC_HTML": [],
+        "SKIP_LINK_FOCUS": [
+          "SEMANTIC_HTML",
+          "KEYBOARD_TRAP_GUARD"
+        ],
+        "CONTRAST_CHECK": [
+          "SEMANTIC_HTML"
+        ]
+      },
+      "factual_answer": {
+        "error_code": "UNKNOWN_DEPENDENCY",
+        "referencing_task_id": "SKIP_LINK_FOCUS",
+        "missing_dependency_id": "KEYBOARD_TRAP_GUARD"
+      },
+      "rationale": "SKIP_LINK_FOCUS references KEYBOARD_TRAP_GUARD, which is not a registered key in the plan dictionary. Pre-execution validation halts before Kahn's ordering runs and reports both the dependent task ('SKIP_LINK_FOCUS') and unknown task ID ('KEYBOARD_TRAP_GUARD').",
+      "actual_result": {
+        "valid": false,
+        "order": [],
+        "error_code": "UNKNOWN_DEPENDENCY",
+        "errors": [
+          "UNKNOWN_DEPENDENCY: task 'SKIP_LINK_FOCUS' depends on unknown task ID 'KEYBOARD_TRAP_GUARD'"
+        ],
+        "unknown_dependencies": [
+          {
+            "task_id": "SKIP_LINK_FOCUS",
+            "unknown_dependency_id": "KEYBOARD_TRAP_GUARD"
+          }
+        ],
+        "cycle_nodes": [],
+        "executed": false
+      },
+      "check_passed": true
+    },
+    {
+      "id": "Q3_CHOOSE_BOUNDARY_POLICY",
+      "category": "choose_boundary_policy",
+      "question": "When SCREEN_READER_SIGN_OFF depends on an undeclared prerequisite ARIA_LIVE_REGIONS, which boundary policy ('fail_closed' vs 'drop_unknown_unsafe') preserves workflow integrity and why?",
+      "fixture": {
+        "SCREEN_READER_SIGN_OFF": [
+          "ARIA_LIVE_REGIONS"
+        ]
+      },
+      "factual_answer": "fail_closed",
+      "rationale": "Choosing 'fail_closed' rejects the incomplete plan immediately with UNKNOWN_DEPENDENCY (`order=[]`). By contrast, 'drop_unknown_unsafe' silently strips 'ARIA_LIVE_REGIONS' and schedules 'SCREEN_READER_SIGN_OFF' as if its prerequisite passed, risking a false-positive accessibility sign-off.",
+      "actual_result": {
+        "fail_closed": {
+          "valid": false,
+          "order": [],
+          "error_code": "UNKNOWN_DEPENDENCY",
+          "errors": [
+            "UNKNOWN_DEPENDENCY: task 'SCREEN_READER_SIGN_OFF' depends on unknown task ID 'ARIA_LIVE_REGIONS'"
+          ],
+          "unknown_dependencies": [
+            {
+              "task_id": "SCREEN_READER_SIGN_OFF",
+              "unknown_dependency_id": "ARIA_LIVE_REGIONS"
+            }
+          ],
+          "cycle_nodes": [],
+          "executed": false
+        },
+        "drop_unknown_unsafe": {
+          "valid": true,
+          "order": [
+            "SCREEN_READER_SIGN_OFF"
+          ],
+          "error_code": null,
+          "errors": [],
+          "unknown_dependencies": [
+            {
+              "task_id": "SCREEN_READER_SIGN_OFF",
+              "unknown_dependency_id": "ARIA_LIVE_REGIONS"
+            }
+          ],
+          "cycle_nodes": [],
+          "executed": false
+        }
+      },
+      "check_passed": true
+    }
+  ]
+}
