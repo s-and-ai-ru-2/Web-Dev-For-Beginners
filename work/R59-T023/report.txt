@@ -1,0 +1,3 @@
+R59-T023 DOM Lifecycle Verification Report
+Student: Vivek Thakur (2601010392)
+Verified: Repeated popup initialization is idempotent. No duplicate DOM nodes, listeners, or timers created.

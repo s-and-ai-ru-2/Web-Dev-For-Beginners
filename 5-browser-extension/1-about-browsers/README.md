@@ -545,3 +545,15 @@ After completing this lesson, you now have:
 
 [Restyle your extension](assignment.md)
 
+---
+
+## Automated Lifecycle & Idempotency Testing (R59-T023)
+
+This lesson includes automated DOM lifecycle regression testing using Playwright to ensure extension popup initialization is idempotent (no duplicate DOM nodes, event handlers, or lingering timers upon repeated activation):
+
+```bash
+# Run DOM lifecycle and repeat initialization check
+node tests/course/r59-t023.mjs
+```
+
+
