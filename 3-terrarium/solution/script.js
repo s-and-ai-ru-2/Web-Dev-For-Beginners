@@ -62,3 +62,118 @@ function dragElement(terrariumElement) {
 		document.onpointermove = null;
 	}
 }
+
+// ---------------------------------------------------------------------------
+// Static asset fallback & empty-container state handling (R59-T029)
+// ---------------------------------------------------------------------------
+
+function updateTerrariumStatus() {
+	const banner = document.getElementById('asset-status');
+	const failedHolders = document.querySelectorAll('.plant-holder.has-asset-error');
+	const containers = [
+		document.getElementById('left-container'),
+		document.getElementById('right-container'),
+	].filter(Boolean);
+
+	let emptyContainerCount = 0;
+	for (const container of containers) {
+		const holders = container.querySelectorAll('.plant-holder');
+		let emptyNotice = container.querySelector('.container-empty-message');
+		if (holders.length === 0) {
+			emptyContainerCount += 1;
+			if (!emptyNotice) {
+				emptyNotice = document.createElement('p');
+				emptyNotice.className = 'container-empty-message';
+				emptyNotice.textContent = 'No plants available in this tray.';
+				container.appendChild(emptyNotice);
+			}
+		} else if (emptyNotice) {
+			emptyNotice.remove();
+		}
+	}
+
+	if (!banner) return;
+
+	if (failedHolders.length > 0) {
+		const ids = Array.from(failedHolders).map(
+			(holder) => holder.querySelector('img.plant')?.id || 'plant'
+		);
+		banner.hidden = false;
+		banner.textContent = `Plant image unavailable (${ids.join(', ')}) — showing readable text fallback.`;
+	} else if (emptyContainerCount > 0) {
+		banner.hidden = false;
+		banner.textContent = 'One or more plant trays have no plants loaded.';
+	} else {
+		banner.hidden = true;
+		banner.textContent = '';
+	}
+}
+
+function markPlantFailed(img) {
+	if (!img) return;
+	const holder = img.closest('.plant-holder');
+	if (!holder) return;
+	holder.classList.add('has-asset-error');
+	let badge = holder.querySelector('.plant-fallback');
+	if (!badge) {
+		badge = document.createElement('span');
+		badge.className = 'plant-fallback';
+		badge.setAttribute('role', 'img');
+		const label = img.id ? img.id.replace(/^plant/, 'Plant ') : 'Plant';
+		badge.textContent = `${label} unavailable`;
+		badge.setAttribute('aria-label', `${label} image unavailable`);
+		holder.appendChild(badge);
+	}
+	updateTerrariumStatus();
+}
+
+function markPlantLoaded(img) {
+	if (!img) return;
+	const holder = img.closest('.plant-holder');
+	if (!holder) return;
+	holder.classList.remove('has-asset-error');
+	const badge = holder.querySelector('.plant-fallback');
+	if (badge) badge.remove();
+	updateTerrariumStatus();
+}
+
+function bindPlantAssetFallbacks() {
+	const plants = document.querySelectorAll('#plant-selection img.plant');
+	for (const img of plants) {
+		if (!img.dataset.originalSrc) {
+			img.dataset.originalSrc = img.getAttribute('src') || '';
+		}
+		if (!img.__fallbackWired) {
+			img.__fallbackWired = true;
+			img.addEventListener('error', () => markPlantFailed(img));
+			img.addEventListener('load', () => {
+				if (img.naturalWidth > 0) {
+					markPlantLoaded(img);
+				}
+			});
+		}
+		if (img.complete) {
+			if (img.naturalWidth === 0) {
+				markPlantFailed(img);
+			} else {
+				markPlantLoaded(img);
+			}
+		}
+	}
+	updateTerrariumStatus();
+}
+
+window.refreshTerrariumState = updateTerrariumStatus;
+window.retryFailedPlantAssets = function retryFailedPlantAssets() {
+	const failedImages = document.querySelectorAll(
+		'.plant-holder.has-asset-error img.plant'
+	);
+	const cacheBust = Date.now();
+	for (const img of failedImages) {
+		const baseSrc = (img.dataset.originalSrc || img.getAttribute('src') || '').split('?')[0];
+		img.setAttribute('src', `${baseSrc}?retry=${cacheBust}`);
+	}
+};
+
+bindPlantAssetFallbacks();
+

@@ -1,0 +1,7 @@
+R59-T029 Browser Verification Report — Terrarium Empty & Failed-Asset Fallback
+Student: Rounak Chhablani (2601010293)
+Tools: Node v26.13.1, Playwright 1.65.1, Chromium 159.0.8154.6
+Target Page: 3-terrarium/solution/index.html (anchors: #page, #plant-selection, #left-container, #plant1)
+Baseline: Missing plant image assets showed only generic broken alt="plant" with no bounded fallback badge, status notice, empty-tray message, or retry recovery.
+Changed: Added bounded .plant-fallback badge, #asset-status banner, empty-tray message, and window.retryFailedPlantAssets() recovery preserving z-index stacking and #left-container bounds.
+Result: Simulated 404 on plant1.png and empty tray displayed readable bounded fallbacks and recovered cleanly upon restoration with 0 page errors (Exit 0).

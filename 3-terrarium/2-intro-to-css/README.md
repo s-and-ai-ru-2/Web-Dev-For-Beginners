@@ -723,3 +723,19 @@ After completing this lesson, you now have:
 ## Assignment
 
 [CSS Refactoring](assignment.md)
+
+---
+
+## Automated Regression Check: Failed-Asset & Empty Tray Fallback (`R59-T029`)
+
+`3-terrarium/solution/index.html`, `style.css`, and `script.js` provide bounded CSS/DOM fallbacks when static plant image assets fail to load or a tray is empty:
+
+- Missing plant images (for example `./images/plant1.png` returning HTTP 404) render a bounded `.plant-fallback` badge inside `.plant-holder` within `#left-container` and update `#asset-status` without breaking `.jar-walls` stacking (`z-index`) or overflowing container boundaries.
+- Restoring the image asset and calling `window.retryFailedPlantAssets()` clears the fallback state and restores the rendered `<img>` cleanly.
+
+Run the Playwright verification from the repository root:
+
+```bash
+node tests/course/r59-t029.mjs
+```
+

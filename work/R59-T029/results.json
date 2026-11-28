@@ -1,0 +1,77 @@
+{
+  "taskId": "R59-T029",
+  "student": "Rounak Chhablani (2601010293)",
+  "issue": "https://github.com/s-and-ai-ru-2/Web-Dev-For-Beginners/issues/24",
+  "targetPage": "3-terrarium/solution/index.html",
+  "sourceAnchors": [
+    "#page",
+    "#plant-selection",
+    "#left-container",
+    "#plant1"
+  ],
+  "toolVersions": {
+    "node": "v26.13.1",
+    "playwright": "1.65.1",
+    "chromium": "159.0.8154.6",
+    "platform": "darwin-arm64"
+  },
+  "baseline": {
+    "summary": "Before changes, 3-terrarium/solution rendered static <img class=\"plant\" alt=\"plant\"> tags with no error/load handlers, no bounded readable fallback inside #left-container when an image asset 404ed, and no empty-tray message or recovery path."
+  },
+  "changedBehavior": {
+    "failedAssetState": {
+      "hasPage": true,
+      "hasPlantSelection": true,
+      "hasLeftContainer": true,
+      "hasPlant1": true,
+      "holderHasErrorClass": true,
+      "fallbackText": "Plant 1 unavailable",
+      "statusHidden": false,
+      "statusText": "Plant image unavailable (plant1) — showing readable text fallback.",
+      "plant2NaturalWidth": 400,
+      "jarZIndex": 1,
+      "plant2ZIndex": 2,
+      "fallbackZIndex": 2,
+      "withinLeftContainerHorizontally": true
+    },
+    "recoveredState": {
+      "plant1NaturalWidth": 400,
+      "plant1Opacity": "1",
+      "plant1ZIndex": 2,
+      "fallbackCount": 0,
+      "bannerHidden": true
+    },
+    "emptyAndRestoreState": {
+      "emptySnapshot": {
+        "emptyMessageText": "No plants available in this tray.",
+        "bannerHiddenDuringEmpty": false,
+        "boundedWithinLeftContainer": true
+      },
+      "restoredHolderCount": 7,
+      "emptyMsgRemoved": true,
+      "bannerHiddenAfterRestore": true
+    }
+  },
+  "assertions": [
+    {
+      "check": "source_anchors_and_zindex_stacking_verified",
+      "pass": true
+    },
+    {
+      "check": "missing_plant1_renders_bounded_fallback_and_status",
+      "pass": true
+    },
+    {
+      "check": "restored_plant1_recovers_cleanly",
+      "pass": true
+    },
+    {
+      "check": "empty_tray_fixture_renders_and_recovers_within_bounds",
+      "pass": true
+    },
+    {
+      "check": "zero_uncaught_page_errors",
+      "pass": true
+    }
+  ]
+}

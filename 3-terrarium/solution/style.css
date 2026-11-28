@@ -207,4 +207,61 @@ footer .fab, footer .fas {
     }
 }
 
+/* Asset fallback & empty container states within terrarium boundaries (R59-T029) */
+.asset-status {
+    position: relative;
+    z-index: 3;
+    max-width: 56%;
+    margin: 0.5rem auto;
+    padding: 0.5rem 0.85rem;
+    border-radius: 0.5rem;
+    border: 1px solid #8c3b2b;
+    background-color: #fff4f1;
+    color: #3a241d;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.plant-holder.has-asset-error .plant {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.plant-fallback {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 100%;
+    min-height: 2.25rem;
+    margin-left: 10px;
+    padding: 0.25rem 0.4rem;
+    border: 1px dashed #3a241d;
+    border-radius: 0.4rem;
+    background-color: #fff9f2;
+    color: #3a241d;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    overflow-wrap: anywhere;
+    z-index: 2;
+    position: relative;
+}
+
+.container-empty-message {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px dashed #3a241d;
+    border-radius: 0.4rem;
+    background-color: #fff9f2;
+    color: #3a241d;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-align: center;
+}
+
 /* ...existing code... */
