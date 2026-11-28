@@ -667,3 +667,20 @@ journey
 ```
 
 > 🧠 **You've mastered the art of digital decision-making!** Every interactive application relies on conditional logic to respond intelligently to user actions and changing conditions. You now understand how to make your programs think, evaluate, and choose appropriate responses. This logical foundation will power every dynamic application you build! 🎉
+
+---
+
+## Applied Lab: Security Scenario Rubric Checker (R59-T025)
+
+See [Applied Lab R59-T025: Security Scenario Rubric Checker](applied-labs/r59-t025/README.md) for a practical application of conditional logic to automated rubric validation.
+
+### Overview & Scope
+- **Concept**: Translating complex requirements into automated decision rules (`if / else` conditional evaluation, presence verification, and domain matching).
+- **Inputs**: Fictional security threat scenarios defined with `asset`, `threat`, `control`, and `residual_risk`.
+- **Expected Outputs**: Structured evaluation status (`PASS`, `FAIL`, or `REVIEW`).
+- **Prerequisites**: Python 3 standard library.
+- **Run Check**:
+  ```bash
+  python3 -m unittest discover -s 2-js-basics/3-making-decisions/applied-labs/r59-t025 -p "test_*.py" -v
+  ```
+
