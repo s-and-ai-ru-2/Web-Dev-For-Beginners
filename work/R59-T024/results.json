@@ -1,0 +1,49 @@
+{
+  "taskId": "R59-T024",
+  "student": "Vivek Thakur (2601010392)",
+  "url": "http://127.0.0.1:52767/3-terrarium/solution/index.html",
+  "timestamp": "2026-11-27T23:41:19.149Z",
+  "contexts": {
+    "contextA": {
+      "initial": {
+        "left": "",
+        "top": "",
+        "offsetLeft": 0,
+        "offsetTop": 0,
+        "rectLeft": 0,
+        "rectTop": 10
+      },
+      "postDrag": {
+        "styleLeft": "180px",
+        "styleTop": "120px",
+        "offsetLeft": 180,
+        "offsetTop": 120,
+        "rectLeft": 180,
+        "rectTop": 130,
+        "pointerMoveHandlerNull": true,
+        "pointerUpHandlerNull": true
+      }
+    },
+    "contextB": {
+      "initial": {
+        "left": "",
+        "top": "",
+        "offsetLeft": 0,
+        "offsetTop": 0,
+        "rectLeft": 0,
+        "rectTop": 10
+      },
+      "postDrag": {
+        "styleLeft": "180px",
+        "styleTop": "120px",
+        "offsetLeft": 180,
+        "offsetTop": 120,
+        "rectLeft": 180,
+        "rectTop": 130,
+        "pointerMoveHandlerNull": true,
+        "pointerUpHandlerNull": true
+      }
+    }
+  },
+  "deterministicMatch": true
+}

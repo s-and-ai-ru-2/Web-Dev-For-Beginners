@@ -1,0 +1,4 @@
+R59-T024 Deterministic Testing Report
+Student: Vivek Thakur (2601010392)
+Verified: Two fresh browser contexts produce the exact same asserted DOM state (180px, 120px).
+External network requests intercepted with local fixtures.

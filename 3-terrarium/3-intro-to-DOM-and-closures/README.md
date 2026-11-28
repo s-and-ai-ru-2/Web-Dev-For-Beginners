@@ -763,3 +763,15 @@ After completing this lesson, you now have:
 
 [Work a bit more with the DOM](assignment.md)
 
+---
+
+## Deterministic Automated Testing (R59-T024)
+
+This lesson includes automated regression checks with Playwright that verify deterministic plant drag-and-drop state across independent browser contexts without depending on external public networks:
+
+```bash
+# Run deterministic browser regression check
+node tests/course/r59-t024.mjs
+```
+
+
