@@ -723,3 +723,15 @@ After completing this lesson, you now have:
 ## Assignment
 
 [CSS Refactoring](assignment.md)
+
+---
+
+## Automated Layout Regression Testing (R59-T022)
+
+This lesson includes responsive layout regression testing using Playwright to ensure zero unintended horizontal overflow across mobile (360×800) and desktop (1280×800) viewports:
+
+```bash
+# Run responsive layout regression check
+node tests/course/r59-t022.mjs
+```
+

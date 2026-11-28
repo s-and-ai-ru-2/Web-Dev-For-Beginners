@@ -1,0 +1,5 @@
+R59-T022 Responsive Layout Verification Report
+Student: Vivek Thakur (2601010392)
+Verified widths: 360x800 and 1280x800 without unintended horizontal overflow.
+Baseline: 360px overflowed (scrollWidth 367 > clientWidth 360)
+Changed: 360px clean (scrollWidth 360 == clientWidth 360)

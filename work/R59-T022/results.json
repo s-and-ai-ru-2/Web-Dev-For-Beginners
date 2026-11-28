@@ -1,0 +1,52 @@
+{
+  "taskId": "R59-T022",
+  "student": "Vivek Thakur (2601010392)",
+  "url": "http://127.0.0.1:52746/3-terrarium/solution/index.html",
+  "timestamp": "2026-11-27T23:41:18.091Z",
+  "viewports": {
+    "360x800": {
+      "name": "mobile",
+      "width": 360,
+      "height": 800,
+      "metrics": {
+        "clientWidth": 360,
+        "scrollWidth": 360,
+        "hasHorizontalOverflow": false,
+        "plant1Rect": {
+          "left": 0,
+          "right": 51,
+          "width": 51
+        },
+        "leftContRect": {
+          "left": 0,
+          "right": 54,
+          "width": 54
+        }
+      },
+      "screenshot": "screenshot-360x800.png",
+      "pass": true
+    },
+    "1280x800": {
+      "name": "desktop",
+      "width": 1280,
+      "height": 800,
+      "metrics": {
+        "clientWidth": 1280,
+        "scrollWidth": 1280,
+        "hasHorizontalOverflow": false,
+        "plant1Rect": {
+          "left": 0,
+          "right": 49.5625,
+          "width": 49.5625
+        },
+        "leftContRect": {
+          "left": 0,
+          "right": 192,
+          "width": 192
+        }
+      },
+      "screenshot": "screenshot-1280x800.png",
+      "pass": true
+    }
+  }
+}
