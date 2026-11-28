@@ -656,3 +656,19 @@ After completing this lesson, you now have:
 
 [Adopt an API](assignment.md)
 
+---
+
+## Automated Regression Check: Feature-Support Fallback (`R59-T026`)
+
+The popup entry page (`5-browser-extension/start/dist/index.html`) detects whether required browser APIs (`window.localStorage` and `window.fetch`) are available before wiring credential persistence and form submission:
+
+- **Feature-present path:** Validates the region code and API key fields on submit, stores credentials in `localStorage`, and renders the carbon intensity summary.
+- **Feature-absent path:** When `localStorage` or `fetch` is unavailable/blocked, displays an explicit `#feature-fallback` alert explaining which native feature is unsupported and disables the form inputs and submit button instead of polyfilling or throwing an uncaught error.
+
+Run the Playwright verification from the repository root:
+
+```bash
+node tests/course/r59-t026.mjs
+```
+
+

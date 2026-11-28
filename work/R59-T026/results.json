@@ -1,0 +1,74 @@
+{
+  "taskId": "R59-T026",
+  "student": "Rounak Chhablani (2601010293)",
+  "issue": "https://github.com/s-and-ai-ru-2/Web-Dev-For-Beginners/issues/21",
+  "targetPage": "5-browser-extension/start/dist/index.html",
+  "sourceAnchors": [
+    "img"
+  ],
+  "featureTested": "window.localStorage (Web Storage API) & window.fetch",
+  "toolVersions": {
+    "node": "v26.13.1",
+    "playwright": "1.65.1",
+    "chromium": "159.0.8154.6",
+    "platform": "darwin-arm64"
+  },
+  "baseline": {
+    "summary": "Before changes, 5-browser-extension/start/dist/index.html rendered only the hero <img> and <h1> with placeholder comments (<!--form area-->, <!--result area-->) and a 0-byte main.js; there were no form inputs, submit validation, or fallback handling when localStorage/fetch was absent."
+  },
+  "changedBehavior": {
+    "featurePresent": {
+      "storedRegion": "IN",
+      "storedApiKeyPresent": true,
+      "renderedRegion": "IN",
+      "renderedUsage": "142 grams (grams CO2 emitted per kilowatt hour)",
+      "renderedFossil": "38.75% (percentage of fossil fuels used to generate electricity)",
+      "resultsDisplay": "block",
+      "formHidden": true,
+      "iconMessageCount": 1
+    },
+    "featureAbsent": {
+      "featureSupportedAttr": "false",
+      "fallbackHidden": false,
+      "fallbackText": "Unsupported browser feature: localStorage (Web Storage API) unavailable in this browser context. Credential persistence and form submission are disabled.",
+      "fallbackDisplay": "block",
+      "fallbackRectHeight": 130.375,
+      "regionDisabled": true,
+      "apiDisabled": true,
+      "submitDisabled": true,
+      "submitCursor": "not-allowed",
+      "hasFakePolyfill": false
+    }
+  },
+  "assertions": [
+    {
+      "check": "source_anchor_img_rendered",
+      "pass": true,
+      "details": {
+        "alt": "plants and people",
+        "src": "images/plants-people.png",
+        "complete": true,
+        "naturalWidth": 800,
+        "width": 371.984375,
+        "height": 226.453125,
+        "display": "inline"
+      }
+    },
+    {
+      "check": "supported_initial_controls_enabled",
+      "pass": true
+    },
+    {
+      "check": "submit_validation_rejects_invalid_fields",
+      "pass": true
+    },
+    {
+      "check": "supported_form_submission_and_storage_work",
+      "pass": true
+    },
+    {
+      "check": "unsupported_localstorage_shows_fallback_and_disables_controls",
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+R59-T026 Browser Verification Report — Feature-Support Fallback
+Student: Rounak Chhablani (2601010293)
+Tools: Node v26.13.1, Playwright 1.65.1, Chromium 159.0.8154.6
+Target Page: 5-browser-extension/start/dist/index.html (anchor: img)
+Baseline: start/dist/index.html had only hero <img> and <h1> with 0-byte main.js and no form or feature fallback.
+Changed: Added Lesson 2 credential setup form, input validation, CSS @supports enhancement, and explicit localStorage/fetch feature detection.
+Result: Supported path validates inputs, stores credentials, and renders mocked CO2 response; stubbed unsupported localStorage displays #feature-fallback and disables form controls with 0 page errors (Exit 0).

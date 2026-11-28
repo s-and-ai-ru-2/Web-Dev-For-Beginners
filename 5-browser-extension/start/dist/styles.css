@@ -141,3 +141,37 @@ textarea:hover,
 select:hover {
 	opacity: 0.8;
 }
+
+.feature-fallback {
+	margin: 0.75em auto;
+	padding: 0.75em 1em;
+	border: 2px solid #b71c1c;
+	border-radius: var(--rc);
+	background-color: #fdecea;
+	color: #5f0f0f;
+	text-align: left;
+}
+
+.errors {
+	color: #b71c1c;
+	font-weight: 600;
+	min-height: 1.2em;
+}
+
+input:disabled,
+button:disabled {
+	opacity: 0.55;
+	cursor: not-allowed;
+}
+
+/* Progressive enhancement fallback using @supports for validation state styling */
+.input-invalid {
+	outline: 2px solid #b71c1c;
+}
+
+@supports selector(:user-invalid) {
+	input:user-invalid {
+		outline: 2px solid #b71c1c;
+	}
+}
+
