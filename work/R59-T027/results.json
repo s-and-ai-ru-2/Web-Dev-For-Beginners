@@ -1,0 +1,69 @@
+{
+  "taskId": "R59-T027",
+  "student": "Rounak Chhablani (2601010293)",
+  "issue": "https://github.com/s-and-ai-ru-2/Web-Dev-For-Beginners/issues/22",
+  "targetPage": "7-bank-project/solution/index.html",
+  "sourceAnchors": [
+    "#app",
+    "#login",
+    "#loginTitle",
+    "#loginHeading"
+  ],
+  "fixtureTested": "/missing/<img src=x onerror=\"window.__xssExecuted=(window.__xssExecuted||0)+1\">",
+  "toolVersions": {
+    "node": "v26.13.1",
+    "playwright": "1.65.1",
+    "chromium": "159.0.8154.6",
+    "platform": "darwin-arm64"
+  },
+  "baseline": {
+    "summary": "Before changes, 7-bank-project/solution/app.js mapped only /dashboard and /login (falling back unknown routes to /dashboard -> /login with no not-found view), cleared #app with innerHTML=\"\", and lacked [data-route-link] SPA navigation links."
+  },
+  "changedBehavior": {
+    "notFoundState": {
+      "documentTitle": "Page Not Found",
+      "headingText": "404 — Route Not Found",
+      "renderedPathText": "/missing/<img src=x onerror=\"window.__xssExecuted=(window.__xssExecuted||0)+1\">",
+      "injectedImgCountInNotFound": 0,
+      "injectedImgWithXSrcInApp": 0,
+      "xssExecutedCount": 0,
+      "hasBackLink": true,
+      "codeVisible": true
+    },
+    "mountTemplateContractRejectedString": {
+      "threw": true,
+      "name": "TypeError"
+    },
+    "recoveredLogin": {
+      "pathname": "/login",
+      "hasLoginHeading": true,
+      "hasNotFoundHeading": false
+    },
+    "backNavigationPreservedPlainText": {
+      "renderedPathText": "/missing/<img src=x onerror=\"window.__xssExecuted=(window.__xssExecuted||0)+1\">",
+      "xssExecutedCount": 0
+    }
+  },
+  "assertions": [
+    {
+      "check": "source_anchors_present_and_visible",
+      "pass": true
+    },
+    {
+      "check": "xss_fixture_rendered_as_literal_text_in_not_found",
+      "pass": true
+    },
+    {
+      "check": "zero_injected_elements_and_zero_handler_executions",
+      "pass": true
+    },
+    {
+      "check": "separate_template_fragment_contract_enforced",
+      "pass": true
+    },
+    {
+      "check": "route_link_and_popstate_recovery_clean",
+      "pass": true
+    }
+  ]
+}

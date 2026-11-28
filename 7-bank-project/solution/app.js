@@ -197,11 +197,19 @@ function qs(id) {
   return document.getElementById(id);
 }
 
-function updateElement(id, textOrNode) {
+function updateElement(id, text) {
   const el = qs(id);
   if (!el) return;
-  while (el.firstChild) el.removeChild(el.firstChild);
-  el.append(textOrNode);
+  // Plain-text contract: always render user/fixture strings as literal text
+  el.textContent = String(text ?? '');
+}
+
+// Explicit separate contract for mounting cloned <template> DocumentFragments
+function mountTemplateView(container, templateFragment) {
+  if (!container || !(templateFragment instanceof DocumentFragment)) {
+    throw new TypeError('mountTemplateView requires a DocumentFragment from a <template>');
+  }
+  container.replaceChildren(templateFragment);
 }
 
 // Resolve multiple possible IDs used by older markup
@@ -222,29 +230,65 @@ const routes = {
   '/login': { title: 'Login', templateId: 'login', init: attachAuthHandlers }
 };
 
+const notFoundRoute = {
+  title: 'Page Not Found',
+  templateId: 'notFound'
+};
+
+function normalizeRouteTarget(rawTarget) {
+  const str = String(rawTarget || '/login');
+  return str.startsWith('/') ? str : `/${str}`;
+}
+
 function navigate(path) {
-  // Store path in history state and URL
-  history.pushState({ path }, '', path);
+  const rawPath = normalizeRouteTarget(path);
+  const safeUrl = encodeURI(rawPath);
+  // Store exact rawPath in history state so literal fixture characters survive URL encoding
+  history.pushState({ path: rawPath, rawPath }, '', safeUrl);
   updateRoute();
 }
 
-function updateRoute() {
-  const path = history.state?.path || window.location.pathname;
-  const route = routes[path] || routes['/dashboard'];
+function resolveCurrentRequestedPath() {
+  if (history.state && typeof history.state.rawPath === 'string') {
+    return history.state.rawPath;
+  }
+  if (history.state && typeof history.state.path === 'string') {
+    return history.state.path;
+  }
+  try {
+    return decodeURIComponent(window.location.pathname);
+  } catch {
+    return window.location.pathname;
+  }
+}
 
-  const template = document.getElementById(route.templateId);
+function updateRoute() {
+  const requestedPath = resolveCurrentRequestedPath();
+  const matchedRoute = Object.prototype.hasOwnProperty.call(routes, requestedPath)
+    ? routes[requestedPath]
+    : null;
+  const activeRoute = matchedRoute || notFoundRoute;
+
+  const template = document.getElementById(activeRoute.templateId);
   const view = template.content.cloneNode(true);
   const app = document.getElementById('app');
-  app.innerHTML = '';
-  app.appendChild(view);
+  mountTemplateView(app, view);
+
+  if (!matchedRoute) {
+    // Render unmatched route fixture strictly as plain text (never innerHTML)
+    const pathEl = document.getElementById('notFoundPath');
+    if (pathEl) {
+      pathEl.textContent = requestedPath;
+    }
+  }
 
   // Attach handlers after DOM is rendered
   attachGlobalHandlers();
 
-  if (typeof route.init === 'function') {
-    Promise.resolve(route.init()).catch(err => console.error(err));
+  if (typeof activeRoute.init === 'function') {
+    Promise.resolve(activeRoute.init()).catch(err => console.error(err));
   }
-  document.title = route.title;
+  document.title = activeRoute.title;
 }
 
 // Browser back/forward
@@ -479,6 +523,17 @@ function attachGlobalHandlers() {
     cancelBtn.__wired = true;
     cancelBtn.addEventListener('click', cancelTransaction);
   }
+  const routeLinks = document.querySelectorAll('a[data-route-link]');
+  for (const link of routeLinks) {
+    if (!link.__routeWired) {
+      link.__routeWired = true;
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetHref = link.getAttribute('href') || '/login';
+        navigate(targetHref);
+      });
+    }
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -493,10 +548,22 @@ function init() {
   const saved = safeParse(localStorage.getItem(storageKey), null);
   if (saved) updateState('account', saved);
 
-  // Seed history state if missing
+  // Seed history state if missing: map root or index.html entry points to default screen,
+  // while preserving explicit unknown paths so the not-found view renders them safely.
   if (!history.state || !history.state.path) {
-    const initialPath = state.account ? '/dashboard' : '/login';
-    history.replaceState({ path: initialPath }, '', initialPath);
+    let rawPathname = window.location.pathname;
+    try {
+      rawPathname = decodeURIComponent(rawPathname);
+    } catch {}
+    const isEntryDocument =
+      rawPathname === '/' ||
+      rawPathname === '/index.html' ||
+      rawPathname.endsWith('/7-bank-project/solution/index.html') ||
+      rawPathname.endsWith('/solution/index.html');
+    const initialPath = isEntryDocument
+      ? (state.account ? '/dashboard' : '/login')
+      : rawPathname;
+    history.replaceState({ path: initialPath, rawPath: initialPath }, '', encodeURI(initialPath));
   }
 
   // Initial route render

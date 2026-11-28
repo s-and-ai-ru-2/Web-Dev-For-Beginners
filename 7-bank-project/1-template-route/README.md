@@ -824,3 +824,19 @@ Routing is one of the surprisingly tricky parts of web development, especially a
 ## Assignment
 
 [Improve the routing](assignment.md)
+
+---
+
+## Automated Regression Check: Safe Route Text Rendering (`R59-T027`)
+
+`7-bank-project/solution/index.html` and `7-bank-project/solution/app.js` separate trusted `<template>` cloning (`mountTemplateView` accepting only `DocumentFragment`) from untrusted route/fixture text rendering (`textContent`):
+
+- Navigating via `[data-route-link]` anchors or `navigate(path)` to an unknown path renders `#notFound` and displays the unmatched route inside `#notFoundPath` strictly as plain text.
+- Payloads such as `<img src=x onerror=...>` render literally as text without creating injected DOM nodes or firing inline event handlers.
+
+Run the Playwright verification from the repository root:
+
+```bash
+node tests/course/r59-t027.mjs
+```
+

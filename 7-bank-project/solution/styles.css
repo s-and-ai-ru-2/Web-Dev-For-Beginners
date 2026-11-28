@@ -506,3 +506,43 @@ button:focus-visible,
   --space-md: var(--space-md);
   --space-xl: var(--space-xl);
 }
+
+
+/* Route navigation & safe plain-text not-found view (R59-T027) */
+.route-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+
+.route-nav a {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.route-nav a:hover {
+  text-decoration: underline;
+}
+
+.not-found-card {
+  max-width: 540px;
+  margin: var(--space-xl) auto;
+  padding: var(--space-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+}
+
+.route-code {
+  display: inline-block;
+  margin-top: var(--space-2xs);
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  word-break: break-all;
+}

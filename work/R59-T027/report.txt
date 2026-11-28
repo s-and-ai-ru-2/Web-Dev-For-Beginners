@@ -1,0 +1,8 @@
+R59-T027 Browser Verification Report — Safe Text Rendering in Routing & Not-Found View
+Student: Rounak Chhablani (2601010293)
+Tools: Node v26.13.1, Playwright 1.65.1, Chromium 159.0.8154.6
+Target Page: 7-bank-project/solution/index.html (anchors: #app, #login, #loginTitle, #loginHeading)
+Fixture Tested: /missing/<img src=x onerror="window.__xssExecuted=(window.__xssExecuted||0)+1">
+Baseline: Unknown routes silently fell back to /dashboard -> /login with no #notFound template and app.innerHTML clearing.
+Changed: Added #notFound template, [data-route-link] SPA navigation, mountTemplateView DocumentFragment contract, and strict textContent rendering for unmatched route paths.
+Result: Payload rendered verbatim as text, 0 injected DOM nodes, 0 executed handlers, 0 page errors, and clean route recovery (Exit 0).

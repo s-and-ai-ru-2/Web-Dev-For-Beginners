@@ -34,6 +34,12 @@
           </h1>
         </div>
 
+        <nav class="route-nav" aria-label="Authentication routes">
+          <a href="/login" data-route-link>Login</a>
+          <span aria-hidden="true">·</span>
+          <a href="/dashboard" data-route-link>Dashboard</a>
+        </nav>
+
         <div class="auth-panels">
           <section class="auth-panel" aria-labelledby="loginHeading">
             <h2 id="loginHeading" class="panel-title">
@@ -214,6 +220,23 @@
       <td></td>
       <td class="num"></td>
     </tr>
+  </template>
+
+  <!-- Not-found route template (safe text rendering for unmatched paths) -->
+  <template id="notFound">
+    <section class="page page-auth" aria-labelledby="notFoundHeading">
+      <div class="auth-card not-found-card">
+        <h1 id="notFoundHeading" class="panel-title text-center">404 — Route Not Found</h1>
+        <p id="notFoundMessage" class="muted text-center">
+          No screen matched route: <code id="notFoundPath" class="route-code"></code>
+        </p>
+        <div class="text-center">
+          <a id="backToLoginLink" href="/login" data-route-link class="btn btn-primary">
+            Back to Login
+          </a>
+        </div>
+      </div>
+    </section>
   </template>
 </body>
 </html>
