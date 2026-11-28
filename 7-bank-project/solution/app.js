@@ -219,7 +219,8 @@ function setTextByAnyId(ids, text) {
 
 const routes = {
   '/dashboard': { title: 'My Account', templateId: 'dashboard', init: refresh },
-  '/login': { title: 'Login', templateId: 'login', init: attachAuthHandlers }
+  '/login': { title: 'Login', templateId: 'login', init: attachAuthHandlers },
+  '/404': { title: 'Not Found', templateId: 'notFound' }
 };
 
 function navigate(path) {
@@ -230,7 +231,7 @@ function navigate(path) {
 
 function updateRoute() {
   const path = history.state?.path || window.location.pathname;
-  const route = routes[path] || routes['/dashboard'];
+  const route = routes[path] || routes['/404'] || routes['/dashboard'];
 
   const template = document.getElementById(route.templateId);
   const view = template.content.cloneNode(true);

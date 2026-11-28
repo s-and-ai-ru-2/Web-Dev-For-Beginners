@@ -824,3 +824,15 @@ Routing is one of the surprisingly tricky parts of web development, especially a
 ## Assignment
 
 [Improve the routing](assignment.md)
+
+---
+
+## Automated Verification & Regression Testing (R59-T021)
+
+This project includes automated regression testing using Playwright to verify keyboard accessibility, visible focus indicators, skip-link navigation, and route resolution (including the not-found view):
+
+```bash
+# Run keyboard accessibility regression check
+node tests/course/r59-t021.mjs
+```
+

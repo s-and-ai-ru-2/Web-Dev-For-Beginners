@@ -18,6 +18,9 @@
 <body>
   <noscript>Please enable JavaScript to use this app.</noscript>
 
+  <!-- Accessibility Skip Link -->
+  <a href="#app" class="skip-link">Skip to main content</a>
+
   <!-- SPA mount point -->
   <div id="app" aria-live="polite">Loading…</div>
 
@@ -214,6 +217,21 @@
       <td></td>
       <td class="num"></td>
     </tr>
+  </template>
+
+  <!-- Not Found page template -->
+  <template id="notFound">
+    <section class="page page-auth" aria-labelledby="notFoundTitle">
+      <div class="auth-card">
+        <h1 id="notFoundTitle" class="brand-title">Page Not Found</h1>
+        <p style="text-align: center; margin: 1rem 0;">The requested page or route could not be found.</p>
+        <div style="text-align: center;">
+          <button id="returnLoginBtn" class="btn btn-primary" type="button" onclick="navigate('/login')">
+            Return to Login
+          </button>
+        </div>
+      </div>
+    </section>
   </template>
 </body>
 </html>
