@@ -1,0 +1,124 @@
+{
+  "task": "R59-T042",
+  "page": "/7-bank-project/solution/index.html",
+  "command": "node tests/course/r59-t042.mjs",
+  "toolVersions": {
+    "node": "v24.22.1",
+    "playwright": "1.49.1"
+  },
+  "baseline": "On a fresh browser profile login and register failed silently with uncaught TypeError: Cannot read properties of null (reading 'find'), because safeParse returned JSON.parse's null instead of the fallback when the 'accounts' key did not exist yet. Fixed in this branch: safeParse returns the fallback for null/undefined parsed values (7-bank-project/solution/app.js). The missing local Font Awesome stylesheet (404) is the failed-asset fixture; the brand text fallback stays readable.",
+  "failedRequests": [
+    "404 http://127.0.0.1:39781/7-bank-project/solution/assets/fontawesome/css/all.min.css",
+    "http://127.0.0.1:39781/7-bank-project/solution/assets/fontawesome/css/all.min.css",
+    "404 http://127.0.0.1:39781/logo.svg",
+    "404 http://127.0.0.1:39781/logo.svg",
+    "404 http://127.0.0.1:39781/logo.svg",
+    "404 http://127.0.0.1:39781/logo.svg"
+  ],
+  "checks": [
+    {
+      "name": "#app is visible",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "#login template is mounted",
+      "actual": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "name": "#loginTitle reads Squirrel Banking",
+      "actual": "Squirrel Banking",
+      "expected": "Squirrel Banking",
+      "pass": true
+    },
+    {
+      "name": "#loginHeading reads Login",
+      "actual": "Login",
+      "expected": "Login",
+      "pass": true
+    },
+    {
+      "name": "missing Font Awesome stylesheet is recorded as failed",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "brand text still readable without the icons",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "empty login submit is invalid",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "empty login submit stays on the login page",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "unknown login shows 'Account not found'",
+      "actual": "Account not found",
+      "expected": "Account not found",
+      "pass": true
+    },
+    {
+      "name": "unknown login stays on the login page",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "register opens the dashboard",
+      "actual": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "name": "dashboard balance shows 100",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "dashboard shows the account description",
+      "actual": "Test account",
+      "expected": "Test account",
+      "pass": true
+    },
+    {
+      "name": "duplicate register shows 'User already exists'",
+      "actual": "User already exists",
+      "expected": "User already exists",
+      "pass": true
+    },
+    {
+      "name": "duplicate register stays on the login page",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "registered user can log in after the error",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "no unexpected page errors",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    }
+  ],
+  "failures": 0,
+  "passed": true
+}
