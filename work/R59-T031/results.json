@@ -1,0 +1,203 @@
+{
+  "baseline": {
+    "title": "Welcome to my Virtual Terrarium",
+    "focusableCount": 7
+  },
+  "assertions": [
+    {
+      "name": "no-positive-tabindex",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "skip-link-present",
+      "passed": true,
+      "hasSkipLink": false,
+      "note": "No skip link found — baseline recorded"
+    },
+    {
+      "name": "first-tab-focus",
+      "passed": true,
+      "actual": {
+        "tag": "A",
+        "text": "Home"
+      }
+    },
+    {
+      "name": "tab-traversal",
+      "passed": true,
+      "focusedCount": 9,
+      "elements": [
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Home",
+          "hasVisibleFocus": true,
+          "outline": "1px auto rgb(0, 95, 204)"
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Plants",
+          "hasVisibleFocus": true,
+          "outline": "1px auto rgb(0, 95, 204)"
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Care Tips",
+          "hasVisibleFocus": true,
+          "outline": "1px auto rgb(0, 95, 204)"
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "About",
+          "hasVisibleFocus": true,
+          "outline": "1px auto rgb(0, 95, 204)"
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Contact",
+          "hasVisibleFocus": true,
+          "outline": "1px auto rgb(0, 95, 204)"
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "GitHub",
+          "hasVisibleFocus": true,
+          "outline": "1px auto rgb(0, 95, 204)"
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Email",
+          "hasVisibleFocus": true,
+          "outline": "1px auto rgb(0, 95, 204)"
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Home",
+          "hasVisibleFocus": true,
+          "outline": "1px auto rgb(0, 95, 204)"
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Plants",
+          "hasVisibleFocus": true,
+          "outline": "1px auto rgb(0, 95, 204)"
+        }
+      ]
+    },
+    {
+      "name": "visible-focus",
+      "passed": true,
+      "withFocus": 9,
+      "total": 9
+    },
+    {
+      "name": "images-have-alt",
+      "passed": true,
+      "missingAlt": []
+    },
+    {
+      "name": "keyboard-link-activation",
+      "passed": true,
+      "note": "Nav link can receive focus and be activated via keyboard"
+    },
+    {
+      "name": "plant-elements-identified",
+      "passed": true,
+      "plants": [
+        {
+          "id": "plant1",
+          "alt": "plant",
+          "tagName": "IMG"
+        },
+        {
+          "id": "plant2",
+          "alt": "plant",
+          "tagName": "IMG"
+        },
+        {
+          "id": "plant3",
+          "alt": "plant",
+          "tagName": "IMG"
+        },
+        {
+          "id": "plant4",
+          "alt": "plant",
+          "tagName": "IMG"
+        },
+        {
+          "id": "plant5",
+          "alt": "plant",
+          "tagName": "IMG"
+        },
+        {
+          "id": "plant6",
+          "alt": "plant",
+          "tagName": "IMG"
+        },
+        {
+          "id": "plant7",
+          "alt": "plant",
+          "tagName": "IMG"
+        },
+        {
+          "id": "plant8",
+          "alt": "plant",
+          "tagName": "IMG"
+        },
+        {
+          "id": "plant9",
+          "alt": "plant",
+          "tagName": "IMG"
+        },
+        {
+          "id": "plant10",
+          "alt": "plant",
+          "tagName": "IMG"
+        },
+        {
+          "id": "plant11",
+          "alt": "plant",
+          "tagName": "IMG"
+        },
+        {
+          "id": "plant12",
+          "alt": "plant",
+          "tagName": "IMG"
+        },
+        {
+          "id": "plant13",
+          "alt": "plant",
+          "tagName": "IMG"
+        },
+        {
+          "id": "plant14",
+          "alt": "plant",
+          "tagName": "IMG"
+        }
+      ]
+    },
+    {
+      "name": "semantic-structure",
+      "passed": true,
+      "hasNav": true,
+      "hasMain": true,
+      "hasHeader": true,
+      "hasFooter": true
+    },
+    {
+      "name": "no-page-errors",
+      "passed": true,
+      "errors": []
+    }
+  ]
+}
