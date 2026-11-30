@@ -587,3 +587,16 @@ After completing this trilogy, you now have mastered:
 
 [Analyze a site for performance](assignment.md)
 
+---
+
+## Motion, Focus, and Static Layout Regression Check
+
+To verify the static starter page ([5-browser-extension/start/dist/index.html](../start/dist/index.html)) under both `prefers-reduced-motion: no-preference` and `prefers-reduced-motion: reduce` at `360px` and `1280px` widths:
+
+```bash
+node tests/course/r59-t039.mjs
+```
+
+- **Baseline behavior:** The starter page is non-animated (`0` CSS animations/transitions), loads `images/plants-people.png` and `Welcome to Your Personal Carbon Trigger!` without horizontal overflow, and does not suppress `:focus` outlines in `styles.css`.
+- **Stubbing note:** `window.chrome.runtime.sendMessage` is stubbed in standalone browser verification because browser extension APIs are unavailable outside an extension context.
+

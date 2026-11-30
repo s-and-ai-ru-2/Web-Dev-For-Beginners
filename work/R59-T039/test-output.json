@@ -1,0 +1,140 @@
+{
+  "task": "R59-T039",
+  "target": "5-browser-extension/start/dist/index.html",
+  "nodeVersion": "v24.21.0",
+  "note": "Non-animated static start page; 0 CSS animations/transitions and 0 interactive controls present yet.",
+  "results": [
+    {
+      "label": "w360-no-preference",
+      "viewport": {
+        "width": 360,
+        "height": 640
+      },
+      "reducedMotion": "no-preference",
+      "status": "PASS",
+      "snapshot": {
+        "title": "My Carbon Trigger",
+        "prefersReducedMotion": false,
+        "imgAlt": "plants and people",
+        "imgComplete": true,
+        "imgNaturalWidth": 800,
+        "imgRect": {
+          "width": 312,
+          "height": 190
+        },
+        "h1Text": "Welcome to Your Personal Carbon Trigger!",
+        "h1Rect": {
+          "width": 312,
+          "height": 58
+        },
+        "imgAnimationName": "none",
+        "imgTransitionDuration": "0s",
+        "bodyTransitionDuration": "0s",
+        "activeAnimationsCount": 0,
+        "horizontalOverflow": false,
+        "interactiveControlsCount": 0
+      },
+      "activeTagAfterTab": "BODY",
+      "focusOutlineSuppressed": false
+    },
+    {
+      "label": "w360-reduce",
+      "viewport": {
+        "width": 360,
+        "height": 640
+      },
+      "reducedMotion": "reduce",
+      "status": "PASS",
+      "snapshot": {
+        "title": "My Carbon Trigger",
+        "prefersReducedMotion": true,
+        "imgAlt": "plants and people",
+        "imgComplete": true,
+        "imgNaturalWidth": 800,
+        "imgRect": {
+          "width": 312,
+          "height": 190
+        },
+        "h1Text": "Welcome to Your Personal Carbon Trigger!",
+        "h1Rect": {
+          "width": 312,
+          "height": 58
+        },
+        "imgAnimationName": "none",
+        "imgTransitionDuration": "0s",
+        "bodyTransitionDuration": "0s",
+        "activeAnimationsCount": 0,
+        "horizontalOverflow": false,
+        "interactiveControlsCount": 0
+      },
+      "activeTagAfterTab": "BODY",
+      "focusOutlineSuppressed": false
+    },
+    {
+      "label": "w1280-no-preference",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "reducedMotion": "no-preference",
+      "status": "PASS",
+      "snapshot": {
+        "title": "My Carbon Trigger",
+        "prefersReducedMotion": false,
+        "imgAlt": "plants and people",
+        "imgComplete": true,
+        "imgNaturalWidth": 800,
+        "imgRect": {
+          "width": 800,
+          "height": 487
+        },
+        "h1Text": "Welcome to Your Personal Carbon Trigger!",
+        "h1Rect": {
+          "width": 1232,
+          "height": 29
+        },
+        "imgAnimationName": "none",
+        "imgTransitionDuration": "0s",
+        "bodyTransitionDuration": "0s",
+        "activeAnimationsCount": 0,
+        "horizontalOverflow": false,
+        "interactiveControlsCount": 0
+      },
+      "activeTagAfterTab": "BODY",
+      "focusOutlineSuppressed": false
+    },
+    {
+      "label": "w1280-reduce",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "reducedMotion": "reduce",
+      "status": "PASS",
+      "snapshot": {
+        "title": "My Carbon Trigger",
+        "prefersReducedMotion": true,
+        "imgAlt": "plants and people",
+        "imgComplete": true,
+        "imgNaturalWidth": 800,
+        "imgRect": {
+          "width": 800,
+          "height": 487
+        },
+        "h1Text": "Welcome to Your Personal Carbon Trigger!",
+        "h1Rect": {
+          "width": 1232,
+          "height": 29
+        },
+        "imgAnimationName": "none",
+        "imgTransitionDuration": "0s",
+        "bodyTransitionDuration": "0s",
+        "activeAnimationsCount": 0,
+        "horizontalOverflow": false,
+        "interactiveControlsCount": 0
+      },
+      "activeTagAfterTab": "BODY",
+      "focusOutlineSuppressed": false
+    }
+  ]
+}
