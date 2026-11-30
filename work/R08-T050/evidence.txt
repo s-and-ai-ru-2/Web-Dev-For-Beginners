@@ -1,0 +1,20 @@
+R08-T050 Hello World contract evidence
+
+Source:
+- exercism/sqlite: 4128e99ef731d08f2a89160de179cb652e11ccdf
+- exercism/problem-specifications: 58a752d5d7678acddf1e8b11009319eaec364520
+- SHA-256 of exercises/hello-world/canonical-data.json:
+  e5131e7eeec3a31fa34fa877bcaf3211bf24330dd60f5e105b6e4828808fe5e0
+- Python: 3.14.6
+- sqlite3 CLI: 3.54.0
+
+Contract review:
+- Enabled canonical cases: 1.
+- Property: hello
+- Input: {}
+- Expected: Hello, World!
+- No other behavior is specified by this canonical case.
+
+Reference check:
+- Command: python3 work/R08-T050/check.py
+- Result: 1/1 test passed.
