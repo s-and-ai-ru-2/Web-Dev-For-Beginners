@@ -1,0 +1,58 @@
+{
+  "baseline": {
+    "elementCount": 12,
+    "imgCount": 1,
+    "divCount": 1,
+    "scriptCount": 1,
+    "bodyChildCount": 3,
+    "bodyHTML": 205
+  },
+  "assertions": [
+    {
+      "name": "page-has-img",
+      "passed": true,
+      "note": "img element is the primary anchor for this task"
+    },
+    {
+      "name": "reload-no-dom-duplication",
+      "passed": true,
+      "initial": 12,
+      "afterReload": 12
+    },
+    {
+      "name": "reload-no-img-duplication",
+      "passed": true,
+      "initial": 1,
+      "afterReload": 1
+    },
+    {
+      "name": "timer-info",
+      "passed": true,
+      "details": {
+        "lastTimerId": 1
+      },
+      "note": "Timer IDs recorded for lifecycle analysis"
+    },
+    {
+      "name": "fresh-navigation-consistent",
+      "passed": true,
+      "initial": 12,
+      "fresh": 12
+    },
+    {
+      "name": "img-has-alt",
+      "passed": true,
+      "images": [
+        {
+          "src": "http://127.0.0.1:61733/images/plants-people.png",
+          "alt": "plants and people"
+        }
+      ]
+    },
+    {
+      "name": "no-unexpected-page-errors",
+      "passed": true,
+      "errors": []
+    }
+  ]
+}
