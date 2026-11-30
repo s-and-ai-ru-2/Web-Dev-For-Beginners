@@ -744,3 +744,16 @@ journey
 ```
 
 > 📦 **You've unlocked the power of data organization and processing!** Arrays and loops are the foundation of almost every application you'll ever build. From simple lists to complex data analysis, you now have the tools to handle information efficiently and elegantly. Every dynamic website, mobile app, and data-driven application relies on these fundamental concepts. Welcome to the world of scalable data processing! 🎉
+
+---
+
+## Applied Example: Security-Scenario Rubric (Arrays & Loops)
+
+See [Applied Lab R59-T040](./applied-labs/r59-t040/README.md) for a local structural rubric checker ([example.py](./applied-labs/r59-t040/example.py)) and regression suite ([test_example.py](./applied-labs/r59-t040/test_example.py)) encoding three fictional array/loop scenarios (`asset`, `threat`, `control`, `residual_risk`) plus three applied questions (predict output, diagnose failure, boundary policy).
+
+- **Exact invocation (simulated local rubric fixture):**
+  ```bash
+  python3 2-js-basics/4-arrays-loops/applied-labs/r59-t040/example.py
+  python3 -m unittest discover -s 2-js-basics/4-arrays-loops/applied-labs/r59-t040 -p "test_*.py"
+  ```
+- **Scope & limitations:** Uses a local Python 3 standard-library fixture and keyword-family alignment only (`PASS`, `FAIL`, `REVIEW_NEEDED`); human review judges explanation quality, and this does not perform semantic grading or make claims about real hardware/cloud services.
