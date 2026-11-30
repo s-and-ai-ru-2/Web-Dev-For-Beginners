@@ -1,0 +1,22 @@
+R08-T053 robot-simulator evidence
+
+Source:
+- exercism/sqlite: 4128e99ef731d08f2a89160de179cb652e11ccdf
+- exercism/problem-specifications: 58a752d5d7678acddf1e8b11009319eaec364520
+- Python: 3.14.6
+- sqlite3: 3.54.0
+
+Reference check:
+- Command: python3 work/R08-T053/check.py
+- Result: 18/18 cases passed.
+
+Mutation:
+- Scratch-only mutation: change `360 + angle + JSON_EXTRACT(lr, ...)` to
+  `360 + angle - JSON_EXTRACT(lr, ...)`, reversing the turn direction.
+- The test runner executed all 18 cases. Twelve failed: all eight individual
+  turn cases and all four instruction-sequence cases.
+- The minimal distinguishing case is `changes north to east` under
+  `Rotating clockwise`. With input direction north and instruction R, the
+  mutant returned west; the expected direction is east.
+- The mutation was applied only to the solution in a temporary copy. Neither
+  the learner stub nor the captured reference was modified.
