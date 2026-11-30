@@ -1,0 +1,57 @@
+{
+  "task": "R59-T036",
+  "target": "6-space-game/3-moving-elements-around/solution/index.html",
+  "nodeVersion": "v24.21.0",
+  "featurePresent": {
+    "status": "PASS",
+    "layout": {
+      "tagName": "CANVAS",
+      "attrWidth": "1024",
+      "attrHeight": "768",
+      "rectWidth": 1024,
+      "rectHeight": 768,
+      "display": "inline",
+      "visibility": "visible"
+    },
+    "renderCheck": {
+      "nonBlackPixels": 84699,
+      "heroX": 467,
+      "heroY": 576,
+      "enemyCount": 25,
+      "firstEnemyY": 10
+    },
+    "movedEnemyY": 20,
+    "heroMovement": {
+      "afterUp": {
+        "x": 467,
+        "y": 571
+      },
+      "afterLeft": {
+        "x": 462,
+        "y": 571
+      },
+      "afterRight": {
+        "x": 467,
+        "y": 571
+      },
+      "afterDown": {
+        "x": 467,
+        "y": 576
+      }
+    },
+    "defaultPrevented": true,
+    "pageErrors": []
+  },
+  "featureAbsent": {
+    "status": "PASS",
+    "absentState": {
+      "canvasExists": true,
+      "rectWidth": 1024,
+      "rectHeight": 768,
+      "getContextResult": null,
+      "fallbackText": ""
+    },
+    "expectedUnsupportedErrorsCount": 8,
+    "sampleError": "Cannot read properties of null (reading 'clearRect')"
+  }
+}
