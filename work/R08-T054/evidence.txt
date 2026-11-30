@@ -1,0 +1,21 @@
+R08-T054 Bob readability evidence
+
+Source:
+- exercism/sqlite: 4128e99ef731d08f2a89160de179cb652e11ccdf
+- exercism/problem-specifications: 58a752d5d7678acddf1e8b11009319eaec364520
+- Python: 3.14.6
+- sqlite3: 3.54.0
+
+Change:
+- The only SQL edit in the candidate reference is renaming the CTE `bools` to
+  `response_traits`, including its four references. Predicates, reply order,
+  output, and interface are unchanged.
+
+Verification:
+- Command: python3 work/R08-T054/check.py
+- Result: 26/26 enabled cases passed.
+- Before/after comparison ran the upstream reference and candidate reference
+  in separate temporary copies with the configured test script. All 26
+  output.json entries matched exactly.
+- SHA-256 of canonicalized result JSON:
+  c511403607dc73122a59ec2f27b277824079c8b083372cf3171c323953ccd53e
