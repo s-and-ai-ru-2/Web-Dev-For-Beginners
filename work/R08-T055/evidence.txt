@@ -1,0 +1,35 @@
+R08-T055 proverb complexity evidence
+
+Source:
+- exercism/sqlite: 4128e99ef731d08f2a89160de179cb652e11ccdf
+- exercism/problem-specifications: 58a752d5d7678acddf1e8b11009319eaec364520
+- Python: 3.14.6
+- Python sqlite3 runtime: 3.54.1
+- sqlite3 CLI: 3.54.0
+- Input size: number of strings in the JSON proverb array.
+- Domain: variable-sized; no maximum item count is specified by the exercise
+  contract or SQL instructions. The canonical examples range from 0 to 7.
+
+Correctness:
+- Command: python3 work/R08-T055/check.py
+- Result: 6/6 cases passed.
+
+Benchmark method:
+- Seven repetitions per size, at 1, 2, 4, 8, 16, 32, 64, 128, and 256 items.
+- Each repetition creates an in-memory SQLite table with one input row before
+  timing. The timer covers execution of the reference SQL only. The result is
+  checked to contain one output line per input item.
+- Reported statistic: median execution time; minimum and maximum are also
+  included to show spread. Values are milliseconds.
+
+| Items | Median ms | Min ms | Max ms |
+|---:|---:|---:|---:|
+| 1 | 0.019250 | 0.014083 | 0.043084 |
+| 2 | 0.014375 | 0.014041 | 0.016750 |
+| 4 | 0.015084 | 0.014875 | 0.016666 |
+| 8 | 0.016500 | 0.016125 | 0.017583 |
+| 16 | 0.020042 | 0.019583 | 0.021834 |
+| 32 | 0.027542 | 0.027084 | 0.030542 |
+| 64 | 0.044334 | 0.043334 | 0.047791 |
+| 128 | 0.095125 | 0.094167 | 0.102167 |
+| 256 | 0.242041 | 0.240625 | 0.249417 |
