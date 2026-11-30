@@ -1,0 +1,192 @@
+{
+  "task": "R59-T041",
+  "page": "/3-terrarium/solution/index.html",
+  "command": "node tests/course/r59-t041.mjs",
+  "toolVersions": {
+    "node": "v24.22.1",
+    "playwright": "1.49.1"
+  },
+  "baseline": "At 1280x800 the page was already fine. At 360x800 the seven right-side plants stuck out to x=367 (7px past the viewport) because .plant { max-width: 150% } outgrew the 15%-wide containers. Fixed in this branch: .plant max-width 150% -> 100% in 3-terrarium/solution/style.css; no change at 1280px (plants' natural width 156px is below the 192px container width).",
+  "failedRequests": [
+    "1280px: https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css",
+    "360px: https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+  ],
+  "checks": [
+    {
+      "name": "1280px #page exists",
+      "actual": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "name": "1280px #plant-selection exists",
+      "actual": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "name": "1280px #left-container exists",
+      "actual": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "name": "1280px #plant1 exists",
+      "actual": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "name": "1280px 14 plants on the page",
+      "actual": 14,
+      "expected": 14,
+      "pass": true
+    },
+    {
+      "name": "1280px #plant1 is visible",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "1280px plant selection comes before the jar",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "1280px left container comes before right container",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "1280px no horizontal overflow (scrollWidth == innerWidth)",
+      "actual": 1280,
+      "expected": 1280,
+      "pass": true
+    },
+    {
+      "name": "1280px no element extends past the viewport",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "name": "1280px nav links are in a row",
+      "actual": "row",
+      "expected": "row",
+      "pass": true
+    },
+    {
+      "name": "drag moves plant1 right (left > 0)",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "drag moves plant1 down (top > 0)",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "pointermove handler cleared after release",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "pointerup handler cleared after release",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "1280px no unexpected page errors",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "360px #page exists",
+      "actual": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "name": "360px #plant-selection exists",
+      "actual": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "name": "360px #left-container exists",
+      "actual": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "name": "360px #plant1 exists",
+      "actual": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "name": "360px 14 plants on the page",
+      "actual": 14,
+      "expected": 14,
+      "pass": true
+    },
+    {
+      "name": "360px #plant1 is visible",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "360px plant selection comes before the jar",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "360px left container comes before right container",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "360px no horizontal overflow (scrollWidth == innerWidth)",
+      "actual": 360,
+      "expected": 360,
+      "pass": true
+    },
+    {
+      "name": "360px no element extends past the viewport",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "name": "360px nav links stack vertically",
+      "actual": "column",
+      "expected": "column",
+      "pass": true
+    },
+    {
+      "name": "360px plant1 stays inside the viewport",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "360px no unexpected page errors",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    }
+  ],
+  "failures": 0,
+  "passed": true
+}

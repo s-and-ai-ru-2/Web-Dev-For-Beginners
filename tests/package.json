@@ -1,0 +1,10 @@
+{
+  "name": "web-dev-course-tests",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Playwright browser regression tests for the S&AI course tasks (R59-T041, R59-T042, R59-T045). Install with: npm install; then: npx playwright install chromium. Run a check from the repository root, e.g. node tests/course/r59-t041.mjs",
+  "dependencies": {
+    "playwright": "1.49.1"
+  }
+}

@@ -26,3 +26,19 @@ You can deploy, or publish your terrarium to the web using Azure Static Web Apps
 
 
 
+## Run the layout check (R59-T041)
+
+The terrarium page is covered by a Playwright regression test that
+checks the layout at 1280x800 and 360x800, including drag/drop of the
+plants. From the repository root:
+
+```bash
+cd tests && npm install && npx playwright install chromium
+cd .. && node tests/course/r59-t041.mjs
+```
+
+Expected result: 31/31 checks pass, exit code 0. The test also
+documents a fixed layout defect: at 360px the right-side plants stuck
+out 7px past the viewport because `.plant { max-width: 150% }`
+outgrew the 15%-wide side containers; the fix caps plant width at
+100% of the holder. Evidence is in `work/R59-T041/`.
