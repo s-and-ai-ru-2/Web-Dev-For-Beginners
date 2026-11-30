@@ -555,6 +555,27 @@ Take a look at [this list of JavaScript exercises](https://css-tricks.com/snippe
 
 [Data Types Practice](assignment.md)
 
+## Applied lab: security-scenario rubric (R59-T043)
+
+A small local example that applies this lesson's data types to three
+fictional security scenarios, each encoded as asset, threat, control
+and residual risk: [applied-labs/r59-t043/example.py](applied-labs/r59-t043/example.py).
+
+Run it from the repository root (Python 3, standard library only, no
+network or model needed):
+
+```bash
+python3 -m unittest discover -s 2-js-basics/1-data-types/applied-labs/r59-t043 -p "test_*.py"
+```
+
+Expected output: 13 tests, OK. A complete scenario passes, a scenario
+without an asset fails, and a control unrelated to its threat is
+flagged for review. The checker records the intermediate state after
+each step and tests the invariant linking that state to the final
+verdict. This is a local simulation with fictional scenarios; it
+makes no claim about real hardware, cloud services, or trained-model
+performance.
+
 ## 🚀 Your JavaScript Data Types Mastery Timeline
 
 ### ⚡ **What You Can Do in the Next 5 Minutes**

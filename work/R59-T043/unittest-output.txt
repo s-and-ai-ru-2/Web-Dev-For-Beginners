@@ -1,0 +1,18 @@
+test_built_in_scenarios_all_pass (test_example.TestRubric.test_built_in_scenarios_all_pass) ... ok
+test_complete_scenario_passes (test_example.TestRubric.test_complete_scenario_passes) ... ok
+test_deliberate_wrong_result_fails (test_example.TestRubric.test_deliberate_wrong_result_fails) ... ok
+test_empty_asset_fails (test_example.TestRubric.test_empty_asset_fails) ... ok
+test_empty_control_fails_not_review (test_example.TestRubric.test_empty_control_fails_not_review) ... ok
+test_invariant_holds_for_every_verdict (test_example.TestRubric.test_invariant_holds_for_every_verdict) ... ok
+test_scenario_without_asset_fails (test_example.TestRubric.test_scenario_without_asset_fails) ... ok
+test_scenario_without_residual_risk_fails (test_example.TestRubric.test_scenario_without_residual_risk_fails) ... ok
+test_scenario_without_threat_fails (test_example.TestRubric.test_scenario_without_threat_fails) ... ok
+test_tampered_trace_is_detected (test_example.TestRubric.test_tampered_trace_is_detected) ... ok
+test_trace_records_intermediate_state_after_each_step (test_example.TestRubric.test_trace_records_intermediate_state_after_each_step) ... ok
+test_unrecognised_residual_risk_fails (test_example.TestRubric.test_unrecognised_residual_risk_fails) ... ok
+test_unrelated_control_flagged_for_review (test_example.TestRubric.test_unrelated_control_flagged_for_review) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.002s
+
+OK

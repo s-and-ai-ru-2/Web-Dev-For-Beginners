@@ -1,0 +1,18 @@
+{
+  "task": "R59-T043",
+  "lesson": "2-js-basics/1-data-types/README.md",
+  "command": "python3 -m unittest discover -s 2-js-basics/1-data-types/applied-labs/r59-t043 -p \"test_*.py\"",
+  "toolVersions": {
+    "python": "3.12.3"
+  },
+  "testsRun": 13,
+  "failures": 0,
+  "errors": 0,
+  "passed": true,
+  "summary": "13 tests pass: built-in scenarios pass; missing asset/threat/control/residual-risk fail; unrelated control flagged for review; trace invariant holds; tampered trace detected; deliberate wrong result fails.",
+  "unittestStderrTail": [
+    "Ran 13 tests in 0.001s",
+    "",
+    "OK"
+  ]
+}
