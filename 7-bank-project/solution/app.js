@@ -66,7 +66,10 @@ function formatDate(dateStr) {
 // ---------------------------------------------------------------------------
 
 function safeParse(json, fallback) {
-  try { return JSON.parse(json); } catch { return fallback; }
+  try {
+    const value = JSON.parse(json);
+    return value === null || value === undefined ? fallback : value;
+  } catch { return fallback; }
 }
 
 function getAccounts() {

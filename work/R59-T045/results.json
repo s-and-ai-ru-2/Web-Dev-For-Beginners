@@ -1,0 +1,139 @@
+{
+  "task": "R59-T045",
+  "page": "/7-bank-project/solution/index.html",
+  "command": "node tests/course/r59-t045.mjs",
+  "toolVersions": {
+    "node": "v24.22.1",
+    "playwright": "1.49.1"
+  },
+  "baseline": "On a fresh profile login and register failed silently (uncaught TypeError reading 'find'), because safeParse returned JSON.parse's null instead of the fallback. Same one-line fix as R59-T042 is included in this branch. The feature tested is localStorage persistence (savedAccount/accounts): re-opening the app restores the dashboard, logout clears the saved account and re-opening shows login again. crypto.randomUUID stubbed away falls back to tx-... ids. Finding: the app is not reloadable at its own routes — at /dashboard its relative script paths (app.js) resolve to /app.js and 404, so restore is tested by re-opening the entry point.",
+  "failedRequests": [
+    "404 http://127.0.0.1:38693/7-bank-project/solution/assets/fontawesome/css/all.min.css",
+    "404 http://127.0.0.1:38693/logo.svg",
+    "404 http://127.0.0.1:38693/logo.svg",
+    "404 http://127.0.0.1:38693/7-bank-project/solution/assets/fontawesome/css/all.min.css",
+    "404 http://127.0.0.1:38693/logo.svg",
+    "404 http://127.0.0.1:38693/logo.svg",
+    "404 http://127.0.0.1:38693/7-bank-project/solution/assets/fontawesome/css/all.min.css",
+    "404 http://127.0.0.1:38693/logo.svg",
+    "404 http://127.0.0.1:38693/logo.svg"
+  ],
+  "checks": [
+    {
+      "name": "fresh profile shows the login form, not a dashboard",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "fresh profile has no saved account",
+      "actual": null,
+      "expected": null,
+      "pass": true
+    },
+    {
+      "name": "#loginTitle reads Squirrel Banking",
+      "actual": "Squirrel Banking",
+      "expected": "Squirrel Banking",
+      "pass": true
+    },
+    {
+      "name": "register opens the dashboard with balance 250",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "debit updates the balance to 225",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "transaction row for Books is listed",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "re-open restores the dashboard without logging in",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "name": "re-opened balance is still 225",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "re-opened transactions still list Books",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "saved account is the registered user",
+      "actual": "krishna-state",
+      "expected": "krishna-state",
+      "pass": true
+    },
+    {
+      "name": "logout shows the login form",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "logout clears the saved account",
+      "actual": null,
+      "expected": null,
+      "pass": true
+    },
+    {
+      "name": "re-open after logout still shows login (no restore)",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "login after logout restores balance 225",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "no unexpected page errors (supported path)",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "randomUUID is stubbed away before load",
+      "actual": "undefined",
+      "expected": "undefined",
+      "pass": true
+    },
+    {
+      "name": "transaction id falls back to tx-... without randomUUID",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "balance still updates to 60 without randomUUID",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "no unexpected page errors (stubbed path)",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    }
+  ],
+  "failures": 0,
+  "passed": true
+}
