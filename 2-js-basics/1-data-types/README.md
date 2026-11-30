@@ -612,3 +612,29 @@ journey
 ```
 
 > 💡 **You've built the foundation!** Understanding data types is like learning the alphabet before writing stories. Every JavaScript program you'll ever write will use these fundamental concepts. You now have the building blocks to create interactive websites, dynamic applications, and solve real-world problems with code. Welcome to the wonderful world of JavaScript! 🎉
+
+## Applied lab: security-scenario rubric — offline service adapter (R59-T044)
+
+A second local example for this lesson, in
+[applied-labs/r59-t044/example.py](applied-labs/r59-t044/example.py).
+It checks the same kind of fictional scenarios as R59-T043, but the
+residual-risk rating comes through a callable interface
+(`RiskLookup`) instead of being hard-coded: the supplied
+implementation is `LocalRiskLookup`, a deterministic local adapter
+backed by a small fixture — same threat text always returns the same
+rating, with no network, randomness, or clock involved. A claimed
+residual risk that disagrees with the lookup is flagged for review.
+
+Run it from the repository root (Python 3, standard library only):
+
+```bash
+python3 -m unittest discover -s 2-js-basics/1-data-types/applied-labs/r59-t044 -p "test_*.py"
+```
+
+Expected output: 15 tests, OK. The tests also prove the checker
+only uses the interface (a stub adapter with a different rating
+changes the verdict) and that the mock's limits are stated: it does
+not establish real-service network behaviour, authentication, rating
+freshness, or behaviour for threats outside the fixture. This is a
+local simulation with fictional scenarios; it makes no claim about
+real hardware, cloud services, or trained-model performance.
