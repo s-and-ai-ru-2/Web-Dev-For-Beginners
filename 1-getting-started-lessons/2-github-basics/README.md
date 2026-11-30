@@ -767,3 +767,16 @@ journey
 > 🌍 **Welcome to the global developer community!** You now have the tools to collaborate with millions of developers worldwide. Your first contribution might seem small, but remember - every major open source project started with someone making their very first commit. The question isn't if you'll make an impact, but what amazing project will benefit from your unique perspective first! 🚀
 
 Remember: every expert was once a beginner. You've got this! 💪
+
+---
+
+## Applied Example: Training-Only Imputation (Fit/Transform Separation)
+
+See [Applied Lab R59-T037](./applied-labs/r59-t037/README.md) for a small, reproducible Python 3 standard-library example ([example.py](./applied-labs/r59-t037/example.py)) and regression suite ([test_example.py](./applied-labs/r59-t037/test_example.py)) demonstrating how fitting a missing-value mean on training data (`[2, None, 4]` -> mean `3.0`) and transforming validation data (`[100, None]` -> `[100, 3.0]`, not `[100, 100]`) prevents validation leakage, and rejects all-missing training inputs.
+
+- **Exact invocation (local synthetic fixture):**
+  ```bash
+  python3 1-getting-started-lessons/2-github-basics/applied-labs/r59-t037/example.py
+  python3 -m unittest discover -s 1-getting-started-lessons/2-github-basics/applied-labs/r59-t037 -p "test_*.py"
+  ```
+- **Scope & limitations:** Uses a local synthetic 1D numeric fixture (`[2, None, 4]` and `[100, None]`) and Python 3 standard library only; it does not represent multi-column preprocessing, external datasets, or trained-model performance.
