@@ -1,0 +1,28 @@
+R08-T052 word-count generation evidence
+
+Source revisions:
+- exercism/sqlite: 4128e99ef731d08f2a89160de179cb652e11ccdf
+- exercism/problem-specifications: 58a752d5d7678acddf1e8b11009319eaec364520
+- SHA-256 of exercises/word-count/canonical-data.json:
+  896f79beea5c9d327f812ab5196e1d791576185d4eb64ae19c1e2a94b9d7dccb
+
+Generator:
+- Working directory: exercism/sqlite repository root
+- Command, run twice: python3 bin/generate_tests word-count
+- Specs cache: /tmp/r08-t052-cache/exercism/configlet/problem-specifications
+- Python: 3.14.6
+- Jinja2: 3.1.6
+- sqlite3: 3.54.0
+- Normalization: convert CRLF/CR to LF, strip trailing whitespace per line,
+  and ensure one final newline.
+- create_test_table.sql: runs matched; normalized SHA-256
+  03fc8882a387b4f6798bb4a321e6eecf2d1e701f99abe8cdb1bec13fa6746e81
+- data.csv: runs matched; normalized SHA-256
+  489efbaf32cbc35dc2deee7e3e032d3597f9f410dc718a402e3231e5ffd45ca8
+- The captured generated files match both normalized run outputs.
+
+Reference check:
+- Command: python3 work/R08-T052/check.py
+- Result: 14/14 test cases passed.
+- Negative check: an intentionally incomplete reference in a temporary
+  exercise copy was rejected with exit status 1.
