@@ -857,3 +857,16 @@ journey
 ```
 
 > 🌟 **Remember**: Every expert was once a beginner. Every senior developer once felt exactly like you do right now – excited, maybe a little overwhelmed, and definitely curious about what's possible. You're in amazing company, and this journey is going to be incredible. Welcome to the wonderful world of programming! 🎉
+
+---
+
+## Applied Example: Typed Tool Dispatch (Failure & Recovery)
+
+See [Applied Lab R59-T038](./applied-labs/r59-t038/README.md) for a local JSON contract fixture ([example.py](./applied-labs/r59-t038/example.py)) and regression suite ([test_example.py](./applied-labs/r59-t038/test_example.py)) demonstrating an explicit allowlist (`add(a, b)`, `multiply(a, b)`), numeric argument validation, structured error envelopes for unknown tools or invalid arguments (e.g., string `a`), and recovery on the next valid call.
+
+- **Exact invocation (simulated local JSON contract fixture):**
+  ```bash
+  python3 1-getting-started-lessons/1-intro-to-programming-languages/applied-labs/r59-t038/example.py
+  python3 -m unittest discover -s 1-getting-started-lessons/1-intro-to-programming-languages/applied-labs/r59-t038 -p "test_*.py"
+  ```
+- **Scope & limitations:** Uses a local Python 3 standard-library JSON fixture only (`add(2, 3) -> 5`, `multiply(2, 3) -> 6`); it is not a full MCP transport, network server, or external service integration.
