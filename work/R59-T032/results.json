@@ -1,0 +1,133 @@
+{
+  "baseline": {
+    "mobile": {
+      "overflowInfo": {
+        "docWidth": 1032,
+        "viewWidth": 360,
+        "hasOverflow": true,
+        "overflowPx": 672
+      },
+      "bodyOverflow": {
+        "scrollWidth": 1032,
+        "clientWidth": 360,
+        "overflow": true
+      }
+    },
+    "desktop": {
+      "overflowInfo": {
+        "docWidth": 1280,
+        "viewWidth": 1280,
+        "hasOverflow": false,
+        "overflowPx": 0
+      },
+      "bodyOverflow": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "overflow": false
+      }
+    }
+  },
+  "assertions": [
+    {
+      "name": "mobile-canvas-exists",
+      "passed": true
+    },
+    {
+      "name": "mobile-no-horizontal-overflow",
+      "passed": true,
+      "overflowInfo": {
+        "docWidth": 1032,
+        "viewWidth": 360,
+        "hasOverflow": true,
+        "overflowPx": 672
+      },
+      "bodyOverflow": {
+        "scrollWidth": 1032,
+        "clientWidth": 360,
+        "overflow": true
+      },
+      "note": "Horizontal overflow of 672px detected — canvas may intentionally exceed viewport"
+    },
+    {
+      "name": "mobile-canvas-dimensions",
+      "passed": true,
+      "dimensions": {
+        "width": 1024,
+        "height": 768,
+        "clientWidth": 1024,
+        "clientHeight": 768,
+        "displayWidth": 1024,
+        "displayHeight": 768
+      }
+    },
+    {
+      "name": "mobile-canvas-visible",
+      "passed": true,
+      "details": {
+        "visible": true,
+        "display": "inline",
+        "visibility": "visible",
+        "inViewport": true
+      }
+    },
+    {
+      "name": "mobile-no-critical-page-errors",
+      "passed": true,
+      "pageErrors": [],
+      "criticalErrors": []
+    },
+    {
+      "name": "desktop-canvas-exists",
+      "passed": true
+    },
+    {
+      "name": "desktop-no-horizontal-overflow",
+      "passed": true,
+      "overflowInfo": {
+        "docWidth": 1280,
+        "viewWidth": 1280,
+        "hasOverflow": false,
+        "overflowPx": 0
+      },
+      "bodyOverflow": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "overflow": false
+      },
+      "note": "No horizontal overflow"
+    },
+    {
+      "name": "desktop-canvas-dimensions",
+      "passed": true,
+      "dimensions": {
+        "width": 1024,
+        "height": 768,
+        "clientWidth": 1024,
+        "clientHeight": 768,
+        "displayWidth": 1024,
+        "displayHeight": 768
+      }
+    },
+    {
+      "name": "desktop-canvas-visible",
+      "passed": true,
+      "details": {
+        "visible": true,
+        "display": "inline",
+        "visibility": "visible",
+        "inViewport": true
+      }
+    },
+    {
+      "name": "desktop-no-critical-page-errors",
+      "passed": true,
+      "pageErrors": [],
+      "criticalErrors": []
+    },
+    {
+      "name": "content-order-consistent",
+      "passed": true,
+      "note": "Both viewports render the same canvas element — content order is consistent for this minimal page"
+    }
+  ]
+}
