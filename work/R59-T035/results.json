@@ -1,0 +1,89 @@
+{
+  "run1": {
+    "state": {
+      "title": "",
+      "readyState": "complete",
+      "elementCount": 5,
+      "bodyChildCount": 2,
+      "canvasExists": true,
+      "canvasWidth": 1024,
+      "canvasHeight": 768,
+      "canvasId": "canvas",
+      "bodyInnerHTMLLength": 99,
+      "textContentLength": 0
+    },
+    "pageErrors": []
+  },
+  "run2": {
+    "state": {
+      "title": "",
+      "readyState": "complete",
+      "elementCount": 5,
+      "bodyChildCount": 2,
+      "canvasExists": true,
+      "canvasWidth": 1024,
+      "canvasHeight": 768,
+      "canvasId": "canvas",
+      "bodyInnerHTMLLength": 99,
+      "textContentLength": 0
+    },
+    "pageErrors": []
+  },
+  "assertions": [
+    {
+      "name": "both-runs-canvas-exists",
+      "passed": true,
+      "run1": true,
+      "run2": true
+    },
+    {
+      "name": "deterministic-element-count",
+      "passed": true,
+      "run1": 5,
+      "run2": 5
+    },
+    {
+      "name": "deterministic-canvas-dimensions",
+      "passed": true,
+      "run1": {
+        "w": 1024,
+        "h": 768
+      },
+      "run2": {
+        "w": 1024,
+        "h": 768
+      }
+    },
+    {
+      "name": "deterministic-body-structure",
+      "passed": true,
+      "run1": 2,
+      "run2": 2
+    },
+    {
+      "name": "deterministic-text-content",
+      "passed": true,
+      "run1": 0,
+      "run2": 0
+    },
+    {
+      "name": "deterministic-html-length",
+      "passed": true,
+      "run1": 99,
+      "run2": 99
+    },
+    {
+      "name": "no-public-api-dependency",
+      "passed": true,
+      "readyState": "complete",
+      "note": "Page loaded with all external requests blocked → no public API dependency"
+    },
+    {
+      "name": "page-errors-consistent",
+      "passed": true,
+      "run1Errors": [],
+      "run2Errors": [],
+      "note": "Page errors recorded for both runs"
+    }
+  ]
+}
