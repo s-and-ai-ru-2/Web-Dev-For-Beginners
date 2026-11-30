@@ -1,0 +1,70 @@
+{
+  "baseline": {
+    "hudState": {
+      "scoreText": "0",
+      "levelText": "1",
+      "livesText": "3",
+      "hudExists": true,
+      "mainExists": true
+    },
+    "pageErrors": []
+  },
+  "withBlockedAssets": {
+    "errorHudState": {
+      "hudVisible": true,
+      "scoreReadable": true,
+      "levelReadable": true
+    },
+    "pageErrors": [],
+    "failedRequestCount": 0
+  },
+  "assertions": [
+    {
+      "name": "baseline-hud-exists",
+      "passed": true,
+      "hudState": {
+        "scoreText": "0",
+        "levelText": "1",
+        "livesText": "3",
+        "hudExists": true,
+        "mainExists": true
+      }
+    },
+    {
+      "name": "baseline-score-initial",
+      "passed": true,
+      "scoreText": "0"
+    },
+    {
+      "name": "baseline-level-initial",
+      "passed": true,
+      "levelText": "1"
+    },
+    {
+      "name": "error-state-page-loads",
+      "passed": true,
+      "readyState": "complete"
+    },
+    {
+      "name": "error-state-hud-readable",
+      "passed": true,
+      "details": {
+        "hudVisible": true,
+        "scoreReadable": true,
+        "levelReadable": true
+      },
+      "note": "HUD should remain visible even when image assets fail to load"
+    },
+    {
+      "name": "error-state-canvas-exists",
+      "passed": true
+    },
+    {
+      "name": "error-state-no-fatal-crash",
+      "passed": true,
+      "allPageErrors": [],
+      "fatalErrors": [],
+      "failedRequests": 0
+    }
+  ]
+}
