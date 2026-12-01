@@ -1,0 +1,10 @@
+{
+  "launch": {
+    "command": "node",
+    "args": ["server.js", "--port", "3000"],
+    "env": {
+      "API_TOKEN": "fixture-secret",
+      "PORT": "3000"
+    }
+  }
+}

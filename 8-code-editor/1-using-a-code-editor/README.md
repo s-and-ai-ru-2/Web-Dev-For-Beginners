@@ -602,6 +602,33 @@ Time to take these skills for a real test drive! I've got a hands-on project tha
 
 This assignment walks you through building a professional resume website entirely in your browser. You'll use all the VSCode.dev features we've explored, and by the end, you'll have both a great-looking website and solid confidence in your new workflow.
 
+### Applied example: validate a local client launch record
+
+The [client-configuration validation example](./applied-labs/r59-t048/example.py) reads a small local JSON fixture and checks the `launch.command`, `launch.args` array, and named `launch.env` values. Run it from the repository root with Python 3:
+
+```bash
+python3 8-code-editor/1-using-a-code-editor/applied-labs/r59-t048/example.py 8-code-editor/1-using-a-code-editor/applied-labs/r59-t048/fixtures/valid-config.json
+```
+
+Expected output:
+
+```json
+{
+  "command": "node",
+  "args": [
+    "server.js",
+    "--port",
+    "3000"
+  ],
+  "environment": {
+    "API_TOKEN": "<redacted>",
+    "PORT": "<redacted>"
+  }
+}
+```
+
+The fixtures demonstrate validation and safe reporting, not a real editor, server, or client launch: the example never runs the configured command. Argument arrays preserve boundaries between the script and options, while environment variable names remain visible and their values do not. Missing commands and a string in place of the argument array are rejected. This local simulation needs only Python 3's standard library and makes no claim about external services or runtime behavior.
+
 ## Keep Exploring and Growing Your Skills
 
 You've got a solid foundation now, but there's so much more cool stuff to discover! Here are some resources and ideas for taking your VSCode.dev skills to the next level:
