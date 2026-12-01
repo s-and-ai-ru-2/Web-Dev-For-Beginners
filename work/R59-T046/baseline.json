@@ -1,0 +1,39 @@
+{
+  "page": "/5-browser-extension/start/dist/index.html",
+  "viewport": {
+    "width": 1280,
+    "height": 900
+  },
+  "browser": "159.0.8154.6",
+  "expected": {
+    "title": "My Carbon Trigger",
+    "heading": "Welcome to Your Personal Carbon Trigger!",
+    "imageAlt": "plants and people",
+    "imageNaturalSize": {
+      "width": 800,
+      "height": 487
+    },
+    "imageCentered": true,
+    "pageErrors": [],
+    "consoleErrors": [],
+    "failedRequests": []
+  },
+  "actual": {
+    "title": "My Carbon Trigger",
+    "headingCount": 1,
+    "image": {
+      "alt": "plants and people",
+      "complete": true,
+      "naturalWidth": 800,
+      "naturalHeight": 487,
+      "x": 240,
+      "width": 800,
+      "height": 487,
+      "viewportWidth": 1280,
+      "centered": true
+    },
+    "pageErrors": [],
+    "consoleErrors": [],
+    "failedRequests": []
+  }
+}

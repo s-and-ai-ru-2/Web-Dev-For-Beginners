@@ -26,3 +26,35 @@ To install on Edge, use the 'three dot' menu on the top right corner of the brow
 
 Once the API key and region is input into the extension interface, the colored dot in the browser extension bar should change to reflect your region's energy usage and give you a pointer on what energy-heavy activities would be appropriate for you to perform. The concept behind this 'dot' system was given to me by the [Energy Lollipop extension](https://energylollipop.com/) for California emissions.
 
+## Check the starter popup
+
+The browser check opens `5-browser-extension/start/dist/index.html` from the
+repository root. To serve the repository manually, run
+`python3 -m http.server 8000` at the root and open
+`http://127.0.0.1:8000/5-browser-extension/start/dist/index.html`. The check
+starts and stops its own local server, launches Chromium in a fresh context,
+and records a screenshot and expected/actual results under
+`work/R59-T046/`.
+
+Install the locked browser-test dependency and Chromium once:
+
+```sh
+npm ci --prefix tests/course
+npx --prefix tests/course playwright install chromium
+```
+
+Run the check with:
+
+```sh
+node tests/course/r59-t046.mjs
+```
+
+The current starter popup has a title, an introductory heading, and the bundled
+“plants and people” image. The check verifies the image's accessible name,
+successful load, intrinsic size (800 × 487), and centered desktop layout, and
+rejects page errors, browser-console errors, or failed requests. The starter
+`main.js` and `background.js` are placeholders; this page does not currently
+implement a form, background message handler, or icon-update lifecycle. The
+check therefore documents and protects the real popup baseline; it does not
+claim to test lifecycle behavior that is absent from this starter page.
+
