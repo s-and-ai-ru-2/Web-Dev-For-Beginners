@@ -4,6 +4,10 @@ A small drag and drop code-meditation. With a little HTML, JS and CSS, you can b
 
 ![my terrarium](../images/screenshot_gray.png)
 
+## Local drag and accessibility regression check
+
+Install the isolated course-test dependency from the repository root with `npm ci --prefix tests/course`, then run `node tests/course/r59-t050.mjs`. The check serves this static page with Python 3's standard-library HTTP server, verifies the named plant-selection groups and image descriptions, and drags a plant using pointer events. It also runs the same movement assertion against a temporary copy with the pointer-down binding disabled; the application source is not mutated.
+
 ## Credits
 
 Written with ♥️  by [Jen Looper](https://www.twitter.com/jenlooper)
