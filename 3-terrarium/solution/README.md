@@ -24,5 +24,8 @@ You can deploy, or publish your terrarium to the web using Azure Static Web Apps
 
 3. Walk through the wizard creating your app. Make sure you set the app root to either be `/solution` or the root of your codebase. There's no API in this app, so don't worry about adding that. A .github folder will be created in your forked repo that will help Azure Static Web Apps' build service build and publish your app to a new URL.
 
+## Local accessibility regression check
+
+From the repository root, install the isolated course-test dependency with `npm ci --prefix tests/course`, then run `node tests/course/r59-t049.mjs`. The check serves this static page with Python 3's standard-library HTTP server and uses Playwright Chromium with reduced-motion emulation at desktop and mobile widths. Its evidence records the two side containers and plant selection layout, the navigation keyboard focus indicator, and disabled color transitions under reduced motion. The example uses no animation beyond small color transitions and does not depend on device hardware.
 
 

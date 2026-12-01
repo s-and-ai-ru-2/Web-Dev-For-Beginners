@@ -207,4 +207,13 @@ footer .fab, footer .fas {
     }
 }
 
+@media (prefers-reduced-motion: reduce) {
+    nav li a,
+    .fas,
+    .fab,
+    footer a {
+        transition: none;
+    }
+}
+
 /* ...existing code... */
