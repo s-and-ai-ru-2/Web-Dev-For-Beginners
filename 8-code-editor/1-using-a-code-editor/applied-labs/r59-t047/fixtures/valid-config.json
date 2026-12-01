@@ -1,0 +1,8 @@
+{
+  "command": "python3",
+  "args": ["server.py", "--port", "8000"],
+  "environment": {
+    "API_TOKEN": "demo-secret",
+    "HOST": "127.0.0.1"
+  }
+}

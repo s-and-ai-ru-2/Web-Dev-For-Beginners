@@ -1,0 +1,6 @@
+{
+  "args": ["server.py", "--port", "8000"],
+  "environment": {
+    "API_TOKEN": "demo-secret"
+  }
+}

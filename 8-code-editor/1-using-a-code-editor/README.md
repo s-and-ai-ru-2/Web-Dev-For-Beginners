@@ -596,6 +596,54 @@ This exercise consolidates all VSCode.dev concepts into a practical workflow tha
 
 Learn more about [agent mode](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) here.
 
+## Applied lab: launch configuration failure and recovery
+
+This local Python example demonstrates why a launch configuration keeps the
+command separate from its argument array and names environment variables
+explicitly. It validates and summarizes configuration only: it never launches
+a process, connects to a server, or uses real credentials.
+
+From the repository root, run the missing-command case:
+
+```sh
+python3 8-code-editor/1-using-a-code-editor/applied-labs/r59-t047/example.py 8-code-editor/1-using-a-code-editor/applied-labs/r59-t047/fixtures/missing-command.json
+```
+
+It exits with status `2` and prints:
+
+```text
+Configuration error: command must be a non-empty string
+```
+
+Recover by supplying the valid local fixture:
+
+```sh
+python3 8-code-editor/1-using-a-code-editor/applied-labs/r59-t047/example.py 8-code-editor/1-using-a-code-editor/applied-labs/r59-t047/fixtures/valid-config.json
+```
+
+It prints the command, preserves the argument boundaries, and redacts each
+environment value:
+
+```json
+{
+  "args": [
+    "server.py",
+    "--port",
+    "8000"
+  ],
+  "command": "python3",
+  "environment": {
+    "API_TOKEN": "<redacted>",
+    "HOST": "<redacted>"
+  }
+}
+```
+
+A single string in place of `args` is rejected. This is a local validation
+exercise about structured launch settings, not a feature of VSCode.dev and not
+a demonstration of starting a real process. See the [failure/recovery example
+and tests](./applied-labs/r59-t047/).
+
 ## Assignment
 
 Time to take these skills for a real test drive! I've got a hands-on project that'll let you practice everything we've covered: [Create a resume website using VSCode.dev](./assignment.md)
